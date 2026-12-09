@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite the original IPS publication and reference this repository if reusing its original analysis code."
+title: "Checkpoint-Pillar Weighting and IPS Transportability in Melanoma Immunotherapy: Analysis Code"
+type: software
+authors:
+  - family-names: Sehgal
+    given-names: Jayin
+repository-code: "https://github.com/jayinsehgal8-stack/ips-project-repo-"
+abstract: "Exploratory computational methods and reproducibility materials for checkpoint-pillar modification of the Immunophenoscore."
