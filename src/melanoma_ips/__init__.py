@@ -1,6 +1,4 @@
-"""Audit-oriented IPS scoring primitives; not a validated clinical prediction tool."""
+"""Exploratory melanoma IPS reproducibility primitives."""
+from .ips import CP_WEIGHTS, architecture_scores, cp_gene_contributions, perturb_gene, within_sample_zscores
 
-from .ips import score_ips, modify_cp
-from .statistics import roc_auc_pairs, pair_change_counts
-
-__all__ = ["score_ips", "modify_cp", "roc_auc_pairs", "pair_change_counts"]
+__all__ = ["CP_WEIGHTS", "architecture_scores", "cp_gene_contributions", "perturb_gene", "within_sample_zscores"]
