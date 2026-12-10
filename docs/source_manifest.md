@@ -1,23 +1,52 @@
-# Initial source manifest and upload policy
+# Source manifest and upload policy
 
-This repository is a first public **scaffold**, not a complete migration of the analysis directory. Research materials were inspected locally for existence and relevance, but not all had verified reuse/redistribution rights. To avoid accidentally publishing third-party code or patient-level data, the initial commit contains only newly written infrastructure, synthetic tests, and aggregate manuscript-level reported numbers.
+This repository contains original scoring utilities, synthetic tests, public
+aggregate outputs, and documentation. The supplied research archives were
+inspected locally. Expression matrices, clinical records, patient-level scores,
+workbooks, and third-party source files are not copied into this public repo.
 
-## Research materials not yet migrated
+## Files used for the PUCH reproduction
 
-- Original IPS scoring reference: `IPS.R` and `IPS_genes.txt`. Preserve source attribution, original file contents and original license constraints before redistribution.
-- Historical analysis script: `run_ips_perturbation(1).py`. Depends on several local `upload/` files, including unavailable PUCH predictions. Needs dependency and input-path cleanup before claiming turnkey reproduction.
-- Archived single-gene results: `gene_perturbations(1).csv`. Contains aggregate cohort/gene results; verify generation script, provenance, and output before adding as a reproduced result.
-- Riaz sensitivity package: `JAYIN LOOK ITS RIAZ.zip`. Contains alternative reconstructions, gene contribution and patient-level files. Do not publish the ZIP wholesale; screen every file, separate aggregated findings from patient-level outputs, and document historical mismatch.
-- `final_patient_level_scores_all_cohorts.csv` and expression/clinical matrices: not uploaded to the public repository. Review authorization, source licenses and individual-record identifiability.
-- Figures and red-edited manuscript: not yet migrated; figure accuracy, source generation and preprint status require review.
+| Local input | Role | Repository treatment |
+| --- | --- | --- |
+| `mel_puch_exp_data.csv` | 20,293-gene expression matrix with 55 samples | Not committed; exact content matches the blob in the authors' public data repo |
+| `mel_puch_cli_data.csv` | 60 sample-level response/treatment records; 55 match the matrix | Not committed; exact content matches the blob in the authors' public data repo |
+| `IPS_genes.txt` | 162-row reference table defining 160 unique genes and 26 features | Not committed; original redistribution terms were not supplied |
+| `IPS.R` | Original ICBI reference implementation | Not committed; source header identifies ICBI copyright and no license was supplied |
+
+The authors' data repository is linked from [`data/README.md`](../data/README.md).
+Its GitHub metadata has no declared license. Public access does not establish
+redistribution rights. SHA-256 hashes of the local PUCH inputs used for the
+aggregate output are included in `results/tables/puch_architecture_reproduced.csv`.
+
+## Other supplied materials, retained locally
+
+The available local project files also include a patient-level all-cohort score CSV, a
+clinical/project workbook, QC and erratum summaries, a Riaz/Hugo expression
+matrix, GSE91061 and GSE78220 files, Gide-related supplementary matrices, and
+additional supplementary clinical/biomarker tables. Several contain sample
+identifiers, individual expression values, or clinical attributes. Those raw
+files were not committed. The aggregate QC and erratum summaries were excerpted
+into the results and correction-history documents with explicit
+reported-not-reproduced labels. Other materials still need study mapping,
+reuse-term, and historical-input review before migration.
+
+The local `FINAL_AUDIT_REPORT` references supporting scripts and files that
+were not present in the provided archives, including the historical
+perturbation pipeline, full prediction files, and expression-conversion
+verification records. Its PUCH numbers were independently re-run here from the
+provided local matrix, metadata, and gene table; other claims in that report
+remain archived claims until their inputs and code are recovered.
 
 ## Reproduction priorities
 
-1. Obtain and document rights to source data and reference scoring code.
-2. Restore full preprocessing input manifests and scripts with the original within-sample feature universe.
-3. Reproduce development and PUCH patient-level pillars against archived references.
-4. Keep Riaz alternate reconstruction explicitly sensitivity-only.
-5. Execute perturbation and figure regeneration from documented inputs.
-6. Independently verify all statistical tables before using a release in a manuscript.
-
-No patient-level data or original third-party matrices were deliberately uploaded in this initial commit.
+1. Complete source and licensing review before distributing any original IPS
+   code, gene definitions, or cohort data.
+2. Recover full cohort input manifests and eligibility/matching rules.
+3. Reproduce Hugo, Riaz, Gide, and Liu patient-level pillars and compare them
+   with immutable references; keep Riaz's alternate mapping sensitivity-only.
+4. Recover and execute the original perturbation, LOCO, comparator, and
+   association analysis implementations.
+5. Regenerate manuscript tables and figures from documented inputs and scripts.
+6. Add only outputs cleared for redistribution; never upload patient-level
+   expression, labels, or predictions to this public repository.

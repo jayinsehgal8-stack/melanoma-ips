@@ -5,6 +5,9 @@ cohort-specific preprocessing or manuscript result by themselves.
 """
 from __future__ import annotations
 
+from math import erfc, sqrt
+from statistics import NormalDist
+
 import numpy as np
 
 
@@ -43,6 +46,55 @@ def paired_auc_difference(y_true, scores_a, scores_b) -> float:
     if not np.array_equal(labels_a, labels_b) or a.size != b.size:
         raise ValueError("Paired score vectors must use identical labels and patients")
     return binary_auroc(labels_a, a) - binary_auroc(labels_b, b)
+
+
+def paired_delong(y_true, scores_a, scores_b, *, confidence: float = 0.95) -> dict[str, float]:
+    """Paired DeLong normal-approximation CI and two-sided p-value for AUROC(A)-AUROC(B).
+
+    Uses positive and negative placement values for the two correlated ROC
+    estimates. Both outcome classes need at least two observations to estimate
+    the placement variances. This is an asymptotic test, not a replacement for
+    prespecified multiplicity control or external validation.
+    """
+    labels, a = _validated_binary_inputs(y_true, scores_a)
+    labels_b, b = _validated_binary_inputs(y_true, scores_b)
+    if not np.array_equal(labels, labels_b) or a.size != b.size:
+        raise ValueError("Paired score vectors must use identical labels and patients")
+    positive = labels == 1
+    if positive.sum() < 2 or (~positive).sum() < 2:
+        raise ValueError("DeLong inference requires at least two observations per class")
+    if not 0 < confidence < 1:
+        raise ValueError("confidence must be between 0 and 1")
+
+    def placements(values: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        margins = values[positive, None] - values[~positive][None, :]
+        credit = (margins > 0).astype(float) + 0.5 * (margins == 0)
+        return credit.mean(axis=1), credit.mean(axis=0)
+
+    a_pos, a_neg = placements(a)
+    b_pos, b_neg = placements(b)
+    delta = float(a_pos.mean() - b_pos.mean())
+    variance = float(
+        np.var(a_pos - b_pos, ddof=1) / positive.sum()
+        + np.var(a_neg - b_neg, ddof=1) / (~positive).sum()
+    )
+    se = sqrt(max(variance, 0.0))
+    zcrit = NormalDist().inv_cdf((1 + confidence) / 2)
+    if se == 0:
+        z_score = float("inf") if delta != 0 else 0.0
+        p_value = 0.0 if delta != 0 else 1.0
+    else:
+        z_score = delta / se
+        p_value = erfc(abs(z_score) / sqrt(2))
+    return {
+        "auroc_difference": delta,
+        "standard_error": se,
+        "ci_lower": delta - zcrit * se,
+        "ci_upper": delta + zcrit * se,
+        "z_score": z_score,
+        "p_value": p_value,
+        "confidence": float(confidence),
+    }
 
 
 def pair_ranking_decomposition(y_true, scores_a, scores_b) -> dict[str, float | int]:

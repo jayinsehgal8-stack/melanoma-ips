@@ -1,19 +1,31 @@
 # Pre-publication and manuscript reproducibility checklist
 
-- [x] Initial public repository scaffold created.
-- [x] Synthetic tests of sample standardization, CP weights, fixed-score formulas, and gene perturbation algebra executed locally.
-- [x] Historical AUROC summary archived with explicit provenance caveat.
-- [ ] Verify complete IPS R feature hierarchy and aliases against a faithfully reproduced Python implementation.
-- [ ] Obtain and record all necessary input manifests, checksums, expression units, and eligibility criteria.
-- [ ] Recover or independently rebuild approved PUCH patient-level pillar outputs and confirm their source transformations.
-- [ ] Reconcile Riaz's historical scoring universe and annotation or retain sensitivity-only reporting.
-- [ ] Validate original gene perturbation script end to end on all eligible cohorts.
-- [ ] Audit all gene-by-cohort multiple-comparison families and exact association outputs.
-- [ ] Recover LOCO ridge model fitting, regularization selection, and saved predictions.
-- [ ] Verify strong-score comparator implementations and input compatibility.
+- [x] Create the initial code and documentation scaffold.
+- [x] Add synthetic tests for standardization, CP weights, fixed architectures,
+  gene-perturbation algebra, AUROC, paired DeLong inference, bootstrap, and
+  ranking decomposition.
+- [x] Run CI on the synthetic test suite.
+- [x] Reproduce PUCH S+, S0, and S− AUROCs from the supplied local inputs under
+  supplied-expression and reconstructed-TPM representations; publish aggregate
+  output only.
+- [x] Document PUCH response mapping, transformation assumptions, and remaining
+  source-provenance uncertainty.
+- [ ] Review third-party code and data redistribution rights; choose a license
+  for newly authored code.
+- [ ] Verify complete IPS feature hierarchy, gene aliases, weights, and missing
+  feature handling against the original reference implementation.
+- [ ] Record complete source manifests, checksums, expression units, patient
+  matching, and eligibility criteria for all cohorts.
+- [ ] Reproduce Hugo, Riaz, Gide, and Liu patient-level pillars against saved
+  references; retain Riaz's alternative reconstruction as sensitivity-only.
+- [ ] Validate the original ten-gene perturbation analysis end to end.
+- [ ] Audit gene-response and inflammation-marker multiplicity families.
+- [ ] Recover and execute LOCO ridge/model-selection code and published
+  biomarker comparator analyses.
 - [ ] Add reproducible figure-generation scripts and approved figures.
-- [ ] Review third-party code licenses and select a suitable license for newly authored code.
-- [ ] Confirm that source/patient-level data and output records are permitted for redistribution.
-- [ ] Publish a numbered release and, if appropriate, archive it with Zenodo.
+- [ ] Audit manuscript tables and claims against regenerated outputs.
+- [ ] Publish a numbered software release after permissions and reproducibility
+  checks are complete; archive it with Zenodo if appropriate.
 
-Do not describe the project as fully reproduced until a clean checkout regenerates the paper's numerical results.
+Do not describe the project as fully reproduced until a clean checkout can
+regenerate the manuscript's numerical results from documented permitted inputs.

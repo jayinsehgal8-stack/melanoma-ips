@@ -5,6 +5,7 @@ from melanoma_ips.statistics import (
     binary_auroc,
     paired_auc_bootstrap,
     paired_auc_difference,
+    paired_delong,
     pair_ranking_decomposition,
 )
 
@@ -36,6 +37,21 @@ def test_stratified_paired_bootstrap_is_reproducible():
     assert first == second
     assert first["ci_lower"] <= first["auroc_difference"] <= first["ci_upper"]
     assert first["n_bootstrap"] == 200
+
+
+def test_paired_delong_matches_bootstrap_point_difference():
+    labels = [1, 1, 1, 0, 0, 0]
+    a = [0.9, 0.8, 0.3, 0.7, 0.4, 0.2]
+    b = [0.8, 0.6, 0.5, 0.4, 0.3, 0.2]
+    result = paired_delong(labels, a, b)
+    assert result["auroc_difference"] == pytest.approx(paired_auc_difference(labels, a, b))
+    assert 0 <= result["p_value"] <= 1
+    assert result["ci_lower"] <= result["auroc_difference"] <= result["ci_upper"]
+
+
+def test_paired_delong_rejects_insufficient_class_size():
+    with pytest.raises(ValueError):
+        paired_delong([1, 0, 0], [0.8, 0.2, 0.1], [0.7, 0.3, 0.2])
 
 
 @pytest.mark.parametrize(

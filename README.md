@@ -2,7 +2,7 @@
 
 Computational research code and reproducibility materials for an **exploratory, retrospective** evaluation of the Charoentong Immunophenoscore (IPS) in melanoma immune-checkpoint inhibitor cohorts.
 
-**Repository status:** initial reproducibility scaffold. **Not a fully reproduced manuscript release.** Do not use the scores for clinical decision-making.
+**Repository status:** reproducibility scaffold with a regenerated PUCH aggregate comparison. **Not a fully reproduced manuscript release.** Do not use the scores for clinical decision-making.
 
 ## Research question
 
@@ -13,7 +13,7 @@ The evaluated raw-score architectures are:
 - CP omission: `S0 = MHC + EC + SC`
 - CP reversal: `S- = MHC - CP + EC + SC`
 
-### Reported study-level results (not independently reproduced by this repository)
+### Cohort-level AUROCs and verification status
 
 | Cohort | n | S+ AUROC | S0 AUROC | S- AUROC |
 | --- | ---: | ---: | ---: | ---: |
@@ -23,7 +23,7 @@ The evaluated raw-score architectures are:
 | Liu | 102 | 0.497 | 0.522 | 0.529 |
 | PUCH (reconstructed TPM) | 55 | 0.453 | 0.662 | 0.713 |
 
-The four development cohorts informed architecture selection. PUCH is an exploratory external evaluation with preprocessing uncertainty. In PUCH the reported paired reversal-versus-omission AUROC difference was +0.051 (95% CI -0.029 to +0.130); additional benefit from reversal was **not established**.
+The four development cohorts informed architecture selection; their values remain archived reported estimates that this repository has not regenerated. PUCH is an exploratory external evaluation with preprocessing uncertainty. The supplied-expression and reconstructed-TPM AUROCs have been independently regenerated from matching source files; the reconstructed-TPM reversal-versus-omission difference was +0.051 (95% CI -0.029 to +0.130), so additional benefit from reversal was **not established**. See [PUCH reproduction](docs/PUCH_reproduction.md).
 
 ## Getting started
 
@@ -34,13 +34,27 @@ python -m pip install -e ".[dev]"
 python -m pytest
 ```
 
-`src/melanoma_ips/ips.py` offers explicit within-sample standardization and fixed architecture calculations, with **synthetic** verification tests. It does **not** claim to reproduce all historical preprocessing, cohort results, or the complete published IPS feature hierarchy. See [reproducibility status](docs/reproducibility_status.md) before reuse.
+`src/melanoma_ips/ips.py` implements within-sample standardization, feature-group/pillar scoring from a supplied IPS gene table, gene-alias fallback, and the three fixed architectures. Synthetic tests cover the scorer. The implementation reproduced PUCH aggregate AUROCs from the supplied source matrix but does not yet reproduce all four development cohorts or all historical preprocessing. See [reproducibility status](docs/reproducibility_status.md).
 
-The package also provides synthetic-tested helpers for binary AUROC, paired AUROC differences, stratified bootstrap intervals, and positive-negative pair ranking decomposition. These utilities do not reproduce cohort-level manuscript results; see [statistical utilities](docs/statistical_utilities.md).
+The package also provides synthetic-tested binary AUROC, paired DeLong inference, stratified bootstrap intervals, and positive-negative pair ranking decomposition; these are analysis primitives, not evidence of full cohort reproduction. See [statistical utilities](docs/statistical_utilities.md).
 
 ## Data and reproducibility
 
 No patient-level clinical data, third-party gene-expression matrices, or controlled-access sequencing files are included. See [data access](data/README.md) and [methods](docs/methodology.md). Existing manuscript outputs should be independently regenerated and audited before journal submission.
+
+## Reproduce the PUCH aggregate table
+
+After obtaining permitted local copies of the PUCH expression matrix, clinical metadata, and reference IPS gene definitions, run:
+
+```bash
+python scripts/reproduce_puch_ips.py \
+  --expression /path/to/mel_puch_exp_data.csv \
+  --metadata /path/to/mel_puch_cli_data.csv \
+  --genes /path/to/IPS_genes.txt \
+  --output results/tables/puch_architecture_reproduced.csv
+```
+
+The script evaluates the supplied and reconstructed-TPM representations and writes aggregate results plus input checksums. It does not write patient-level predictions. See [data access](data/README.md) and [analysis details](docs/PUCH_reproduction.md).
 
 ## Scientific limitations
 
@@ -56,3 +70,4 @@ See [CITATION.cff](CITATION.cff) for a provisional software citation. No manuscr
 ## Release and permissions
 
 This repository is currently **public**. Do not commit source clinical records, unlicensed third-party code/data, or identifiable patient-level outputs. A license for newly authored code will be chosen after reviewing provenance and third-party permissions.
+

@@ -1,16 +1,41 @@
 # Data access and handling
 
-**Raw data are intentionally not distributed here.** The study draws on the published Hugo, Riaz, Gide, Liu, and PUCH melanoma cohorts. Access requirements and redistribution licenses vary.
+Raw expression matrices and sample-level clinical records are intentionally
+not distributed in this repository. The analysis uses local copies of the
+PUCH expression/clinical files, IPS reference files, other cohort expression
+files, supplementary tables, a project workbook, and patient-level score
+material. Those inputs were screened for sample-level content; only the
+aggregate PUCH reproduction table is included in the public repository.
 
-Before regenerating patient-level analyses, obtain each study's expression data and clinical metadata from its original publication, accession, or authors, and document:
-- Source URL/accession, access date, source file checksum and permissions.
-- Patient matching and pretreatment biopsy eligibility.
-- Expression units (TPM, FPKM, normalized counts), transformation, and measured gene universe.
-- Gene identifiers and annotation versions, including duplicated and absent genes.
-- Outcome definition (CR/PR versus SD/PD).
+## PUCH reproduction inputs
 
-The PUCH authors' published expression matrix and clinical data have been linked in prior analysis materials at https://github.com/xmuyulab/ims_gene_signature/tree/main/data ; this does **not** verify their original RSEM TPM/FPKM provenance.
+The PUCH expression and clinical files match the files in the authors'
+[`xmuyulab/ims_gene_signature` data directory](https://github.com/xmuyulab/ims_gene_signature/tree/main/data):
 
-The Riaz source data require particular attention to the historical Entrez-to-symbol mapping and sample-wise scoring universe. The alternate Riaz reconstruction is a sensitivity analysis, not a historical baseline match.
+- `mel_puch_exp_data.csv`
+- `mel_puch_cli_data.csv`
 
-Never commit patient-level source data unless redistribution rights and privacy review are established.
+The original IPS gene definitions are a separate required input. The supplied
+`IPS_genes.txt` has no redistribution terms in the uploaded copy, so it is not
+bundled here. The source authors' GitHub repository has no declared license;
+public availability alone is not permission to redistribute its data.
+
+To reproduce the aggregate table, obtain permitted copies locally and run the
+command in [PUCH reproduction](../docs/PUCH_reproduction.md). The command
+records SHA-256 hashes and outputs aggregate metrics only. Do not add source
+matrices, clinical records, or patient-level predictions to Git.
+
+## Other supplied research material
+
+The uploaded archives also contain expression or supplementary materials
+associated with GSE91061, GSE78220, Gide et al., and additional melanoma
+biomarker cohorts, along with clinical workbooks and saved patient-level
+scores. They remain local-only. Their cohort mapping, eligibility rules,
+redistribution permissions, and ability to reproduce the saved historical
+scores have not yet been verified in this repository.
+
+The PUCH response codes used by the current script are `1 = CR/PR`, `0 = PD`,
+and `-1 = SD` (both nonresponse codes map to 0). Verify this mapping against
+the original clinical source before confirmatory use. Record each source URL,
+access date, file checksum, permissions, transformation, measured gene
+universe, and patient-matching rule for future cohort migrations.

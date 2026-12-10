@@ -11,6 +11,9 @@ reported manuscript AUROCs.
   ranking probability. A tied positive-negative pair contributes 0.5.
 - `paired_auc_difference(y_true, scores_a, scores_b)` returns AUROC(A) minus
   AUROC(B) using the same observations for both scores.
+- `paired_delong(y_true, scores_a, scores_b)` computes the paired DeLong
+  normal-approximation confidence interval and two-sided p-value for the
+  AUROC difference.
 - `pair_ranking_decomposition(...)` summarizes how many positive-negative
   pairs favor A, favor B, or have equal AUROC credit. It also reports the
   fractional credit advantage and the resulting AUROC difference.
@@ -21,7 +24,8 @@ reported manuscript AUROCs.
 Labels must be 0/1 or booleans, scores must be finite, and both outcome classes
 must be present. Higher scores are interpreted as stronger evidence for the
 positive outcome. The bootstrap interval is an exploratory uncertainty summary;
-it does not adjust for architecture selection or multiple comparisons.
+it does not adjust for architecture selection or multiple comparisons. DeLong
+inference is asymptotic and should be interpreted with the same caution.
 
 ## Example
 

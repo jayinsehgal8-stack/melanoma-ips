@@ -26,4 +26,5 @@ Statistical inference should use the same eligible patients for paired AUROC con
 
 ## Scope of included software
 
-The Python package added at repository initialization implements auditable scoring *primitives* and synthetic fixtures; it is not a replacement for the published IPS R code or full cohort-specific workflow.
+The Python package implements sample-wise standardization, IPS feature-group and pillar aggregation from a supplied gene-definition table, alias fallback, and auditable score perturbation/statistics primitives. Synthetic tests cover these functions. The PUCH workflow reproduces aggregate results from supplied local files, but does not replace the original R implementation or establish full multi-cohort reproduction.
+
