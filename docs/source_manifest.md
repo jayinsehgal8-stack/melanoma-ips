@@ -1,8 +1,8 @@
 # Source manifest and upload policy
 
 This repository contains original scoring utilities, synthetic tests, public
-aggregate outputs, and documentation. The supplied research archives were
-inspected locally. Expression matrices, clinical records, patient-level scores,
+aggregate outputs, and documentation. Available research materials were
+reviewed locally. Expression matrices, clinical records, patient-level scores,
 workbooks, and third-party source files are not copied into this public repo.
 
 ## Files used for the PUCH reproduction
@@ -26,8 +26,10 @@ clinical/project workbook, QC and erratum summaries, a Riaz/Hugo expression
 matrix, GSE91061 and GSE78220 files, Gide-related supplementary matrices, and
 additional supplementary clinical/biomarker tables. Several contain sample
 identifiers, individual expression values, or clinical attributes. Those raw
-files were not committed. The aggregate QC and erratum summaries were excerpted
-into the results and correction-history documents with explicit
+files were not committed. The patient-level score CSV was used locally to
+recompute cohort-level architecture AUROCs; only the aggregate table and its
+input hash were committed. The aggregate QC and erratum summaries were
+excerpted into the results and correction-history documents with explicit
 reported-not-reproduced labels. Other materials still need study mapping,
 reuse-term, and historical-input review before migration.
 

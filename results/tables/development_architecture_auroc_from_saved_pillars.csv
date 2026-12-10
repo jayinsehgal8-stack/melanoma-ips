@@ -1,0 +1,5 @@
+cohort,n,responders,nonresponders,Splus_AUROC,S0_AUROC,Sminus_AUROC,max_abs_Splus_vs_saved_rawAZ,source_sha256,source_status
+Gide,73,40,33,0.2977272727,0.8022727273,0.8265151515,4.440892099e-16,265236ea3ef7cba956827f52eb7782f8f6541939e40a9bc42526abbf8fdb2a12,recomputed_from_saved_patient_level_pillars
+Hugo,26,14,12,0.6666666667,0.7023809524,0.6369047619,4.440892099e-16,265236ea3ef7cba956827f52eb7782f8f6541939e40a9bc42526abbf8fdb2a12,recomputed_from_saved_patient_level_pillars
+Liu,102,41,61,0.4970011995,0.5217912835,0.5293882447,8.881784197e-16,265236ea3ef7cba956827f52eb7782f8f6541939e40a9bc42526abbf8fdb2a12,recomputed_from_saved_patient_level_pillars
+Riaz,49,10,39,0.3897435897,0.5615384615,0.6,5.551115123e-16,265236ea3ef7cba956827f52eb7782f8f6541939e40a9bc42526abbf8fdb2a12,recomputed_from_saved_patient_level_pillars

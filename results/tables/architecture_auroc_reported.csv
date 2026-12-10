@@ -1,6 +1,6 @@
 cohort,role,n,Splus_AUROC,S0_AUROC,Sminus_AUROC,source_status
-Hugo,development,26,0.667,0.702,0.637,historical_reported_not_repo_reproduced
-Riaz,development,49,0.390,0.562,0.600,historical_reported_not_repo_reproduced
-Gide,development,73,0.298,0.802,0.827,historical_reported_not_repo_reproduced
-Liu,development,102,0.497,0.522,0.529,historical_reported_not_repo_reproduced
+Hugo,development,26,0.667,0.702,0.637,auc_recomputed_from_saved_pillars_pillar_source_unverified
+Riaz,development,49,0.390,0.562,0.600,auc_recomputed_from_saved_pillars_pillar_source_unverified
+Gide,development,73,0.298,0.802,0.827,auc_recomputed_from_saved_pillars_pillar_source_unverified
+Liu,development,102,0.497,0.522,0.529,auc_recomputed_from_saved_pillars_pillar_source_unverified
 PUCH,exploratory_external_reconstructed_TPM,55,0.453,0.662,0.713,reproduced_aggregate_only_input_provenance_partial

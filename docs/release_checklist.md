@@ -10,6 +10,8 @@
   output only.
 - [x] Document PUCH response mapping, transformation assumptions, and remaining
   source-provenance uncertainty.
+- [x] Recompute development-cohort architecture AUROCs from the saved pillar
+  table and check S+ arithmetic; keep the patient-level table local.
 - [ ] Review third-party code and data redistribution rights; choose a license
   for newly authored code.
 - [ ] Verify complete IPS feature hierarchy, gene aliases, weights, and missing
