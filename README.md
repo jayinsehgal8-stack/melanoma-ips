@@ -36,6 +36,8 @@ python -m pytest
 
 `src/melanoma_ips/ips.py` offers explicit within-sample standardization and fixed architecture calculations, with **synthetic** verification tests. It does **not** claim to reproduce all historical preprocessing, cohort results, or the complete published IPS feature hierarchy. See [reproducibility status](docs/reproducibility_status.md) before reuse.
 
+The package also provides synthetic-tested helpers for binary AUROC, paired AUROC differences, stratified bootstrap intervals, and positive-negative pair ranking decomposition. These utilities do not reproduce cohort-level manuscript results; see [statistical utilities](docs/statistical_utilities.md).
+
 ## Data and reproducibility
 
 No patient-level clinical data, third-party gene-expression matrices, or controlled-access sequencing files are included. See [data access](data/README.md) and [methods](docs/methodology.md). Existing manuscript outputs should be independently regenerated and audited before journal submission.
