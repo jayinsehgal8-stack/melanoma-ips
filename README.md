@@ -40,7 +40,11 @@ The package also provides synthetic-tested binary AUROC, paired DeLong inference
 
 The [clean-checkout public artifact check](docs/clean_checkout_preflight.md) runs without private patient records: `python scripts/check_public_release.py`. It verifies published aggregate consistency and explicitly reports remaining blockers to a complete manuscript reproduction.
 
-A [new CP gene–response association rerun](docs/cp_gene_association_reanalysis.md) computes 50 tests on two defined expression scales from locally held inputs and checks the source-based IPS baselines. The historical manuscript p-value procedure and private-input aggregate results are not published here; the rerun is exploratory.\n\nThe [public figure export command](docs/public_figure_exports.md) rebuilds the two provenance-labeled main heatmaps and the PUCH sensitivity plot as PNG, PDF and SVG from checked-in aggregate tables. Its CI workflow provides a downloadable vector-format bundle; the private-input Riaz discrepancy and two-universe figures are outside that bundle.
+A [new CP gene–response association rerun](docs/cp_gene_association_reanalysis.md) computes 50 tests on two defined expression scales from locally held inputs and checks the source-based IPS baselines. The historical manuscript p-value procedure and private-input aggregate results are not published here; the rerun is exploratory.
+
+An [independent inflammation-marker correlation rerun](docs/inflammation_association_reanalysis.md) uses the same source expression and verifies a fixed four-gene × two-marker × five-cohort testing family with Benjamini–Hochberg correction. Its private-input aggregate outputs are not checked in.
+
+The [CP versus S0 correlation audit](docs/cp_s0_correlation_audit.md) independently rechecks all five displayed manuscript correlations, keeping historical Riaz pillars separate from its new source-based sensitivity.\n\nThe [public figure export command](docs/public_figure_exports.md) rebuilds the two provenance-labeled main heatmaps and the PUCH sensitivity plot as PNG, PDF and SVG from checked-in aggregate tables. Its CI workflow provides a downloadable vector-format bundle; the private-input Riaz discrepancy and two-universe figures are outside that bundle.
 
 ## Data and reproducibility
 
