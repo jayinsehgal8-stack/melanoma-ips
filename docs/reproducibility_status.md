@@ -37,3 +37,5 @@ The [aggregate prior-analysis cross-check](../results/tables/perturbation_prior_
 The [manuscript display inventory](manuscript_display_inventory.md) distinguishes available aggregate figure scripts from reported-only learned-model and comparator tables.
 
 A [Python package audit](../results/tables/ips_package_source_parity_summary.csv) independently matches all four saved pillars plus raw S+ for Hugo 26/26, Gide 73/73 and Liu 102/102 from original expression. [Reference-code structural checks](ips_reference_implementation_audit.md) also distinguish the original R positional group layout, the project's alias correction and the original 0–10 display map. The original R script was reviewed but not executed during this audit. A [draft manuscript claim ledger](../results/tables/manuscript_numerical_claim_audit.csv) checks selected reported numbers; it does not verify the learned-model and biomarker-comparator analyses.
+
+The [clean-checkout preflight](clean_checkout_preflight.md) runs in CI using checked-in aggregate data and figure files, and reports the scientific tasks still incomplete. Passing it does not establish full manuscript reproduction.

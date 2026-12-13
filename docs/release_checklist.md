@@ -42,6 +42,9 @@
   reported precision, four remain reported-only, and Riaz's historical versus
   new-source baseline is explicitly inconsistent by provenance. The remaining
   manuscript claims and learned-model comparisons still need review.
+- [x] Add a clean-checkout preflight for tracked aggregate results, figure integrity,
+  and Riaz provenance; CI runs it without private patient files. This check
+  explicitly reports that full manuscript reproduction remains incomplete.
 - [ ] Publish a numbered software release after permissions and reproducibility
   checks are complete; archive it with Zenodo if appropriate.
 
