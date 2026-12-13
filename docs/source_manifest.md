@@ -30,8 +30,7 @@ files were not committed. The patient-level score CSV was used locally to
 recompute cohort-level architecture AUROCs; only the aggregate table and its
 input hash were committed. The aggregate QC and erratum summaries were
 excerpted into the results and correction-history documents with explicit
-reported-not-reproduced labels. Other materials still need study mapping,
-reuse-term, and historical-input review before migration.
+reported-not-reproduced labels. Hugo, Gide and Liu expression inputs now reproduce all 201 saved patient-level original IPS baselines under documented preprocessing. Riaz does not; broader reuse-term and historical-input review remains open.
 
 The local `FINAL_AUDIT_REPORT` references supporting scripts and files that
 were not present in the provided archives, including the historical
@@ -45,10 +44,8 @@ remain archived claims until their inputs and code are recovered.
 1. Complete source and licensing review before distributing any original IPS
    code, gene definitions, or cohort data.
 2. Recover full cohort input manifests and eligibility/matching rules.
-3. Reproduce Hugo, Riaz, Gide, and Liu patient-level pillars and compare them
-   with immutable references; keep Riaz's alternate mapping sensitivity-only.
-4. Recover and execute the original perturbation, LOCO, comparator, and
-   association analysis implementations.
+3. Keep Hugo/Gide/Liu source-expression baseline checks reproducible, and recover Riaz's historical 20,716-gene annotation/filtering before claiming its saved scores agree; maintain Riaz's new mapping as sensitivity-only.
+4. Preserve the 200 source-recalculated perturbation cross-checks; recover and execute original LOCO, comparator, and association analysis implementations.
 5. Regenerate manuscript tables and figures from documented inputs and scripts.
 6. Add only outputs cleared for redistribution; never upload patient-level
    expression, labels, or predictions to this public repository.

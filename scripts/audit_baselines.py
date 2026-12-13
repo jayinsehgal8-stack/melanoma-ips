@@ -12,6 +12,18 @@ def locate(root,pattern):
     if len(files)!=1: raise FileNotFoundError(f'Expected one {pattern} in {root}, found {len(files)}')
     return files[0]
 
+def private_output_dir(path):
+    """Refuse patient-level output in repository directories that Git tracks."""
+    root=Path(__file__).resolve().parents[1]
+    resolved=path.resolve()
+    if resolved==root: raise ValueError('Patient-level audit output must use a private directory')
+    if root in resolved.parents:
+        relative=resolved.relative_to(root)
+        ignored={'analysis_outputs','ips_analysis_outputs','private_data','raw_data','uploads','data'}
+        if relative.parts[0] not in ignored:
+            raise ValueError('Patient-level audit must be outside the repository or in a gitignored private-data directory')
+    return path
+
 def calculate(frame, genes, patients, transform, aliases, return_cp=False):
     frame=frame.copy()
     frame.index=frame.index.astype(str)
@@ -54,7 +66,7 @@ def audit(name,frame,genes,reference,transform,aliases,source,notes=''):
                        max_pillar_abs_error=np.nan,S_plus_abs_error=np.nan,baseline_verified=False,notes=notes+'; patient column missing')
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--inputs',type=Path,required=True);ap.add_argument('--output',type=Path,default=Path('deliverables'));a=ap.parse_args();a.output.mkdir(exist_ok=True,parents=True)
+    ap=argparse.ArgumentParser();ap.add_argument('--inputs',type=Path,required=True);ap.add_argument('--output',type=Path,required=True);a=ap.parse_args();private_output_dir(a.output);a.output.mkdir(exist_ok=True,parents=True)
     g=pd.read_csv(locate(a.inputs,'IPS_genes*'),sep='\t')
     assert g.GENE.nunique()==160 and g.NAME.nunique()==26
     ref=pd.read_csv(locate(a.inputs,'final_patient_level_scores*'))

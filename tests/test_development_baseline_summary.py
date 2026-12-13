@@ -3,9 +3,10 @@ import sys
 from pathlib import Path
 
 import pandas as pd
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from audit_baselines import calculate  # noqa: E402
+from audit_baselines import calculate, private_output_dir  # noqa: E402
 from reproduce_development_baselines import aggregate  # noqa: E402
 
 
@@ -33,6 +34,13 @@ def test_a_changed_patient_pillar_fails_without_disclosing_the_patient():
     changed.loc[0, 'CP'] += 0.01
     result = aggregate('Hugo', expression, genes, changed, source='synthetic')
     assert result['n_matching_all_four_pillars_and_Splus'] == 2
+
+
+def test_patient_level_audit_cannot_write_to_public_repository_results(tmp_path):
+    repository_root = Path(__file__).resolve().parents[1]
+    with pytest.raises(ValueError, match='private'):
+        private_output_dir(repository_root / 'results' / 'tables')
+    assert private_output_dir(tmp_path) == tmp_path
     assert result['max_pillar_abs_error'] >= 0.01 - 1e-12
 
     missing = expression.drop(columns='synthetic_A')

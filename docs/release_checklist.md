@@ -23,10 +23,16 @@
   Hugo 26/26, Gide 73/73 and Liu 102/102 now pass the source-expression
   baseline gate. Riaz historical pillars still fail and remain sensitivity-only.
 - [ ] Validate the original ten-gene perturbation analysis end to end.
+  Hugo/Gide/Liu and both PUCH preprocessing variants have been source-recalculated
+  and compared against all 200 matching archived point estimates and pair
+  transitions; bootstrap CI limits use new draws. The historical Riaz baseline
+  remains unresolved, so the full item is still open.
 - [ ] Audit gene-response and inflammation-marker multiplicity families.
 - [ ] Recover and execute LOCO ridge/model-selection code and published
   biomarker comparator analyses.
 - [ ] Add reproducible figure-generation scripts and approved figures.
+  CP heatmaps regenerate from aggregate tables with CI checks; the full
+  manuscript display set and the reported-only learned models still require audit.
 - [ ] Audit manuscript tables and claims against regenerated outputs.
 - [ ] Publish a numbered software release after permissions and reproducibility
   checks are complete; archive it with Zenodo if appropriate.

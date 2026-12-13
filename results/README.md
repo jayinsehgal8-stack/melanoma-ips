@@ -33,3 +33,7 @@ for methods and limits. Raw expression and clinical data are not included.
 ## Source-expression development baseline gate
 
 [`tables/development_baseline_reconstruction_summary.csv`](tables/development_baseline_reconstruction_summary.csv) contains three identifier-free cohort aggregates produced by [`reproduce_development_baselines.py`](../scripts/reproduce_development_baselines.py). Each row checks all four original IPS pillars plus raw S+ at 1e-8 against locally held saved patient scores; see [methods and provenance](../docs/development_baseline_source_audit.md). Riaz is excluded from this verified historical-baseline table.
+
+## Archived aggregate cross-check
+
+[`tables/perturbation_prior_comparison_summary.csv`](tables/perturbation_prior_comparison_summary.csv) records the maximum differences across 200 source-recalculated modified estimates and the earlier aggregate analysis; all point estimates and pair counts agree. The bootstrap CI endpoints vary because draws were regenerated. See [the audit](../docs/aggregate_perturbation_crosscheck.md).
