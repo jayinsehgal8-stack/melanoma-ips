@@ -16,6 +16,10 @@
   for newly authored code.
 - [ ] Verify complete IPS feature hierarchy, gene aliases, weights, and missing
   feature handling against the original reference implementation.
+  Structural gene/feature/pillar and score-map checks are now documented, and
+  the public Python scorer agrees with 201 saved patient-level pillar sets.
+  Direct execution of the original R script and original source licensing review
+  remain pending.
 - [ ] Record complete source manifests, checksums, expression units, patient
   matching, and eligibility criteria for all cohorts.
 - [ ] Reproduce Hugo, Riaz, Gide, and Liu patient-level pillars against saved
@@ -34,6 +38,10 @@
   CP heatmaps regenerate from aggregate tables with CI checks; the full
   manuscript display set and the reported-only learned models still require audit.
 - [ ] Audit manuscript tables and claims against regenerated outputs.
+  A targeted ledger now checks 41 selected draft numbers: 36 agree at the
+  reported precision, four remain reported-only, and Riaz's historical versus
+  new-source baseline is explicitly inconsistent by provenance. The remaining
+  manuscript claims and learned-model comparisons still need review.
 - [ ] Publish a numbered software release after permissions and reproducibility
   checks are complete; archive it with Zenodo if appropriate.
 

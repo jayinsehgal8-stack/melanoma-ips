@@ -34,7 +34,7 @@ python -m pip install -e ".[dev]"
 python -m pytest
 ```
 
-`src/melanoma_ips/ips.py` implements within-sample standardization, feature-group/pillar scoring from a supplied IPS gene table, gene-alias fallback, and the three fixed architectures. Synthetic tests cover the scorer. The implementation reproduced PUCH aggregate AUROCs from the supplied source matrix; the separate expression-audit script reproduces Hugo, Gide, and Liu pillars at the patient level. Historical Riaz preprocessing remains unresolved. See [reproducibility status](docs/reproducibility_status.md).
+`src/melanoma_ips/ips.py` implements within-sample standardization, feature-group/pillar scoring from a supplied IPS gene table, gene-alias fallback, and the three fixed architectures. Synthetic tests cover the scorer, the original positional IPS definition, and the discrete 0–10 display map. The implementation reproduced PUCH aggregate AUROCs from the supplied source matrix; the separate expression-audit script reproduces Hugo, Gide, and Liu pillars at the patient level. Historical Riaz preprocessing remains unresolved. See [reproducibility status](docs/reproducibility_status.md).
 
 The package also provides synthetic-tested binary AUROC, paired DeLong inference, stratified bootstrap intervals, and positive-negative pair ranking decomposition; these are analysis primitives, not evidence of full cohort reproduction. See [statistical utilities](docs/statistical_utilities.md).
 
@@ -61,7 +61,7 @@ The source-expression patient-level baseline audit for Hugo, Gide, and Liu is su
 The four development-cohort architecture AUROCs can be recomputed from the
 local saved pillar table with [`recompute_architectures_from_saved_pillars.py`](scripts/recompute_architectures_from_saved_pillars.py). This checks score arithmetic and AUROC aggregation; it does not regenerate the pillars from expression.
 
-See [manuscript display inventory](docs/manuscript_display_inventory.md) for which draft tables and figures are independently reproducible and which remain reported-only.
+See [the original IPS implementation audit](docs/ips_reference_implementation_audit.md) for the R-to-Python feature comparison and the [manuscript claim reconciliation](docs/manuscript_claim_reconciliation.md) for checked draft numbers and unresolved claims. See [manuscript display inventory](docs/manuscript_display_inventory.md) for which draft tables and figures are independently reproducible and which remain reported-only.
 
 ## Scientific limitations
 
