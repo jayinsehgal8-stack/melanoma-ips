@@ -20,6 +20,8 @@
   matching, and eligibility criteria for all cohorts.
 - [ ] Reproduce Hugo, Riaz, Gide, and Liu patient-level pillars against saved
   references; retain Riaz's alternative reconstruction as sensitivity-only.
+  Hugo 26/26, Gide 73/73 and Liu 102/102 now pass the source-expression
+  baseline gate. Riaz historical pillars still fail and remain sensitivity-only.
 - [ ] Validate the original ten-gene perturbation analysis end to end.
 - [ ] Audit gene-response and inflammation-marker multiplicity families.
 - [ ] Recover and execute LOCO ridge/model-selection code and published

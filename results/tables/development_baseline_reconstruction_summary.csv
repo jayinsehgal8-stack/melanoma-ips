@@ -1,0 +1,4 @@
+cohort,n_reference_patients,n_scored_patients,n_matching_all_four_pillars_and_Splus,absolute_tolerance,max_pillar_abs_error,max_Splus_abs_error,n_expression_rows_in_standardization,missing_ips_genes,max_CP_minus_gene_contributions_abs,source_processing
+Hugo,26,26,26,1e-08,1.0547118733938987e-15,6.661338147750939e-16,25268,,0.0,author FPKM > per-biopsy TPM > duplicate-biopsy mean TPM > log2(TPM+1)
+Gide,73,73,73,1e-08,1.1524114995609125e-13,4.6629367034256575e-14,22298,CCL3L1,0.0,author normalized counts > duplicate-gene mean > log2(expression+1)
+Liu,102,102,102,1e-08,4.929390229335695e-14,1.9984014443252818e-14,20848,"CCL3L1,CCL4,CCL5,MMP12,MRC1,NCOA4,NEFL",0.0,author matrix > log2(expression+1)

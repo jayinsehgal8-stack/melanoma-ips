@@ -29,3 +29,7 @@ for methods and limits. Raw expression and clinical data are not included.
 - `tables/gene_perturbations_five_cohorts.csv` includes source-recalculated Hugo/Gide/Liu/PUCH point estimates and Riaz NA under the historical baseline gate.
 - `tables/gene_perturbations_five_cohorts_with_Riaz_reconstruction.csv` explicitly labels the new source-based Riaz sensitivity estimates, which are not historically validated.
 - `figures/` contains four aggregate figure images with captions and provenance in [`docs/CP_figure_captions.md`](../docs/CP_figure_captions.md). See the [CP reproduction status](../docs/CP_perturbation_reproduction.md) for rerun requirements and limits.
+
+## Source-expression development baseline gate
+
+[`tables/development_baseline_reconstruction_summary.csv`](tables/development_baseline_reconstruction_summary.csv) contains three identifier-free cohort aggregates produced by [`reproduce_development_baselines.py`](../scripts/reproduce_development_baselines.py). Each row checks all four original IPS pillars plus raw S+ at 1e-8 against locally held saved patient scores; see [methods and provenance](../docs/development_baseline_source_audit.md). Riaz is excluded from this verified historical-baseline table.
