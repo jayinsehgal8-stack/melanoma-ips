@@ -29,3 +29,5 @@ number or archived output alone is not evidence of independent reproduction.
 4. Record scripts, versions, input hashes, seeds, tolerances, and corrections.
 5. Do not claim a full manuscript reproduction until a clean checkout regenerates
    every published numerical display from documented inputs.
+
+The identifier-free [development baseline summary](../results/tables/development_baseline_reconstruction_summary.csv) can be regenerated locally using [the source-expression audit script](../scripts/reproduce_development_baselines.py); patient-level reference scores are never written to the public output. Riaz is excluded from this verified baseline gate.
