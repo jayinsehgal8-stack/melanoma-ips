@@ -38,6 +38,8 @@ python -m pytest
 
 The package also provides synthetic-tested binary AUROC, paired DeLong inference, stratified bootstrap intervals, and positive-negative pair ranking decomposition; these are analysis primitives, not evidence of full cohort reproduction. See [statistical utilities](docs/statistical_utilities.md).
 
+The [clean-checkout public artifact check](docs/clean_checkout_preflight.md) runs without private patient records: `python scripts/check_public_release.py`. It verifies published aggregate consistency and explicitly reports remaining blockers to a complete manuscript reproduction.
+
 ## Data and reproducibility
 
 No patient-level clinical data, third-party gene-expression matrices, or controlled-access sequencing files are included. See [data access](data/README.md) and [methods](docs/methodology.md). Existing manuscript outputs should be independently regenerated and audited before journal submission.
