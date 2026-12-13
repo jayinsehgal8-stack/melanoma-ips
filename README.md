@@ -61,7 +61,7 @@ The source-expression patient-level baseline audit for Hugo, Gide, and Liu is su
 The four development-cohort architecture AUROCs can be recomputed from the
 local saved pillar table with [`recompute_architectures_from_saved_pillars.py`](scripts/recompute_architectures_from_saved_pillars.py). This checks score arithmetic and AUROC aggregation; it does not regenerate the pillars from expression.
 
-See [the original IPS implementation audit](docs/ips_reference_implementation_audit.md) for the R-to-Python feature comparison and the [manuscript claim reconciliation](docs/manuscript_claim_reconciliation.md) for checked draft numbers and unresolved claims. See [manuscript display inventory](docs/manuscript_display_inventory.md) for which draft tables and figures are independently reproducible and which remain reported-only.
+See [the original IPS implementation audit](docs/ips_reference_implementation_audit.md) for the R-to-Python feature comparison and the [manuscript claim reconciliation](docs/manuscript_claim_reconciliation.md) for checked draft numbers and unresolved claims. [Copy-ready manuscript corrections](docs/manuscript_replacement_passages.md) address the specific conflicting passages while preserving historical Riaz provenance. See [manuscript display inventory](docs/manuscript_display_inventory.md) for which draft tables and figures are independently reproducible and which remain reported-only.
 
 ## Scientific limitations
 
