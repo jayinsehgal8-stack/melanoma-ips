@@ -2,7 +2,7 @@
 
 Computational research code and reproducibility materials for an **exploratory, retrospective** evaluation of the Charoentong Immunophenoscore (IPS) in melanoma immune-checkpoint inhibitor cohorts.
 
-**Repository status:** reproducibility scaffold with a regenerated PUCH aggregate comparison. **Not a fully reproduced manuscript release.** Do not use the scores for clinical decision-making.
+**Repository status:** reproducibility scaffold with independently reconstructed Hugo/Gide/Liu IPS baselines, PUCH source-based aggregates, and exploratory gene-perturbation tables and figures. **Not a fully reproduced manuscript release.** Do not use the scores for clinical decision-making.
 
 ## Research question
 
@@ -23,7 +23,7 @@ The evaluated raw-score architectures are:
 | Liu | 102 | 0.497 | 0.522 | 0.529 |
 | PUCH (reconstructed TPM) | 55 | 0.453 | 0.662 | 0.713 |
 
-The four development-cohort AUROCs have been recomputed from saved patient-level pillars, but the repository has not regenerated those pillars from expression. PUCH is an exploratory external evaluation with preprocessing uncertainty. The supplied-expression and reconstructed-TPM AUROCs have been independently regenerated from matching source files; the reconstructed-TPM reversal-versus-omission difference was +0.051 (95% CI -0.029 to +0.130), so additional benefit from reversal was **not established**. See [development-score reaggregation](docs/development_score_reproduction.md) and [PUCH reproduction](docs/PUCH_reproduction.md).
+The four development-cohort AUROCs have been recomputed from saved patient-level pillars. Hugo, Gide, and Liu pillars have also been independently regenerated from source expression at the 1e-8 patient-level tolerance. The historical Riaz baseline remains unresolved; the Riaz row above records historical reported estimates, while the new source-based Riaz original AUROC is approximately 0.397. PUCH is an exploratory external evaluation with preprocessing uncertainty. The supplied-expression and reconstructed-TPM AUROCs have been independently regenerated from matching source files; the reconstructed-TPM reversal-versus-omission difference was +0.051 (95% CI -0.029 to +0.130), so additional benefit from reversal was **not established**. See [development-score reaggregation](docs/development_score_reproduction.md) and [PUCH reproduction](docs/PUCH_reproduction.md).
 
 ## Getting started
 
@@ -34,7 +34,7 @@ python -m pip install -e ".[dev]"
 python -m pytest
 ```
 
-`src/melanoma_ips/ips.py` implements within-sample standardization, feature-group/pillar scoring from a supplied IPS gene table, gene-alias fallback, and the three fixed architectures. Synthetic tests cover the scorer. The implementation reproduced PUCH aggregate AUROCs from the supplied source matrix but does not regenerate the development-cohort pillars from expression or reproduce all historical preprocessing. See [reproducibility status](docs/reproducibility_status.md).
+`src/melanoma_ips/ips.py` implements within-sample standardization, feature-group/pillar scoring from a supplied IPS gene table, gene-alias fallback, and the three fixed architectures. Synthetic tests cover the scorer. The implementation reproduced PUCH aggregate AUROCs from the supplied source matrix; the separate expression-audit script reproduces Hugo, Gide, and Liu pillars at the patient level. Historical Riaz preprocessing remains unresolved. See [reproducibility status](docs/reproducibility_status.md).
 
 The package also provides synthetic-tested binary AUROC, paired DeLong inference, stratified bootstrap intervals, and positive-negative pair ranking decomposition; these are analysis primitives, not evidence of full cohort reproduction. See [statistical utilities](docs/statistical_utilities.md).
 
@@ -56,12 +56,14 @@ python scripts/reproduce_puch_ips.py \
 
 The script evaluates the supplied and reconstructed-TPM representations and writes aggregate results plus input checksums. It does not write patient-level predictions. See [data access](data/README.md) and [analysis details](docs/PUCH_reproduction.md).
 
+The exploratory single-gene checkpoint perturbation results, separately labeled Riaz reconstruction, figures, and reproduction status are described in [the CP perturbation audit](docs/CP_perturbation_reproduction.md). No patient-level audit or third-party source data are committed.
+
 The four development-cohort architecture AUROCs can be recomputed from the
 local saved pillar table with [`recompute_architectures_from_saved_pillars.py`](scripts/recompute_architectures_from_saved_pillars.py). This checks score arithmetic and AUROC aggregation; it does not regenerate the pillars from expression.
 
 ## Scientific limitations
 
-- Riaz has an alternative reconstruction and perturbation sensitivity analysis, but historical patient-level pillar agreement remains unresolved.
+- Riaz has an alternative reconstruction and perturbation sensitivity analysis, but historical patient-level pillar agreement remains unresolved. The original historical AUROC is 0.390, whereas the newly reconstructed original AUROC is approximately 0.397; these must remain provenance-labeled.
 - PUCH TPM was reconstructed from values interpreted as log2(FPKM+1); original RSEM gene-level outputs were not directly verified.
 - Single-gene perturbations, expression associations, and cross-cohort architectural comparisons are exploratory.
 - Correlations in bulk tumor RNA do not establish cell-specific protein function or causal mechanisms.
