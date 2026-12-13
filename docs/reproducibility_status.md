@@ -10,14 +10,14 @@ number or archived output alone is not evidence of independent reproduction.
 | PUCH input provenance | Partially verified | Uploaded expression and clinical files match the authors' public-repository Git blobs. That repository has no declared license; original quantification provenance is still not verified. |
 | PUCH response mapping | Partial | 55 matched pretreatment samples map to 14 responders and 41 nonresponders under 1=CR/PR, 0=PD, −1=SD. Confirm against original clinical source before confirmatory claims. |
 | Paired AUROC and ranking utilities | Synthetic tests passed in CI | AUROC, paired difference, DeLong inference, bootstrap interval, and ranking decomposition are tested on synthetic fixtures. These are statistical primitives, not a full clinical analysis pipeline. |
-| Four-cohort architecture AUROCs | Reaggregated from saved patient-level pillars | The script reproduces S+, S0, and S− AUROCs and verifies S+ against the saved raw score to <9e-16. Pillars have not been regenerated from expression; their provenance and eligibility rules remain unverified. |
+| Four-cohort architecture AUROCs | Reaggregated from saved patient-level pillars | The script reproduces S+, S0, and S− AUROCs; Hugo, Gide, and Liu pillars are also independently reproduced from source expression within 1e-8. Riaz historical pillars do not reproduce. |
 | Riaz historical IPS | Unresolved | Historical sample-wise gene universe and annotation are not reconciled. Keep alternate reconstruction separate as a sensitivity analysis. |
-| Hugo/Gide/Liu gene perturbations | Archived/reported, not reproduced | Recover the source predictions and historical analysis code; re-run all genes and cohorts. |
+| Hugo/Gide/Liu gene perturbations | Reproduced from source expression | All ten CP contributions sum to CP, and 40 modified AUROCs per cohort match archived aggregate results; 10,000 fresh bootstrap draws have different interval bounds. See [CP audit](CP_perturbation_reproduction.md). |
 | Response-gene tests (50-test family) | Archived/reported, not audited | Recover full effects, p-values, eligible samples, and multiplicity code. |
 | Inflammation-marker associations | Archived/reported, not audited | Recover exact testing family, covariates, and adjusted outputs. |
 | LOCO ridge and learned CP coefficient | Historical summary only | Recover executable model code, nested tuning boundaries, seeds, and predictions; rerun all held-out cohorts. |
 | Published biomarker benchmarking | Partial/archived | Definitions, cohort input compatibility, and selected discrepancies remain unresolved. |
-| Figures and manuscript displays | Not reproduced | No figure-generation scripts or approved figure set are in this repository. |
+| CP perturbation figures | Generated exploratory figures | Three heatmaps and an aggregate Riaz provenance diagram are present with figure scripts; the Riaz provenance diagram requires local patient-level difference data. These are not the complete manuscript display set. |
 
 ## Integrity requirements
 
