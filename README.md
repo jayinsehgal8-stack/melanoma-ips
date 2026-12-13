@@ -56,7 +56,7 @@ python scripts/reproduce_puch_ips.py \
 
 The script evaluates the supplied and reconstructed-TPM representations and writes aggregate results plus input checksums. It does not write patient-level predictions. See [data access](data/README.md) and [analysis details](docs/PUCH_reproduction.md).
 
-The exploratory single-gene checkpoint perturbation results, separately labeled Riaz reconstruction, figures, and reproduction status are described in [the CP perturbation audit](docs/CP_perturbation_reproduction.md). No patient-level audit or third-party source data are committed.
+The exploratory single-gene checkpoint perturbation results, separately labeled Riaz reconstruction, figures, and reproduction status are described in [the CP perturbation audit](docs/CP_perturbation_reproduction.md). `scripts/reconstruct_riaz_source.py` independently regenerates source-based Riaz aggregate estimates from permitted local inputs and records anonymous checksums and patient-level mismatch summaries. No patient-level audit or third-party source data are committed.
 
 The four development-cohort architecture AUROCs can be recomputed from the
 local saved pillar table with [`recompute_architectures_from_saved_pillars.py`](scripts/recompute_architectures_from_saved_pillars.py). This checks score arithmetic and AUROC aggregation; it does not regenerate the pillars from expression.
