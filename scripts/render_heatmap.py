@@ -8,10 +8,23 @@ from matplotlib.colors import TwoSlopeNorm
 from matplotlib import colormaps
 GENES=['PDCD1','CTLA4','LAG3','TIGIT','HAVCR2','CD274','PDCD1LG2','CD27','ICOS','IDO1']
 COHORTS=['Hugo','Riaz','Gide','Liu','PUCH']
+
+def riaz_status(data):
+ rows=data[data.cohort.eq('Riaz') & data.modification.isin(('ablation','reversal'))]
+ expected={(gene,mod) for gene in GENES for mod in ('ablation','reversal')}
+ if set(zip(rows.gene,rows.modification)) != expected or len(rows) != len(expected):
+  raise ValueError('Riaz figure input must contain one row per gene and panel')
+ available=rows.delta_AUROC_vs_Splus.notna()
+ if available.all() and set(rows.validation_status)=={'new_source_reconstruction_historical_baseline_unverified'}:
+  return 'source'
+ if (~available).all() and set(rows.validation_status)=={'blocked_baseline'}:
+  return 'gated'
+ raise ValueError('Riaz figure input mixes missing and source-based estimates or provenance statuses')
+
 def grid(data,cohorts,mod):
  d=data[data.modification.eq(mod)]
  return d.pivot(index='cohort',columns='gene',values='delta_AUROC_vs_Splus').reindex(index=cohorts,columns=GENES).to_numpy()
-def draw(data,cohorts,output,stem,supplement=False,limit=None):
+def draw(data,cohorts,output,stem,supplement=False,limit=None,riaz_mode='source'):
  panels=[grid(data,cohorts,m) for m in ('ablation','reversal')]
  lim=max(float(np.nanmax(np.abs(a))) for a in panels) if limit is None else limit
  lim=max(.05,np.ceil(lim*100)/100)
@@ -36,17 +49,23 @@ def draw(data,cohorts,output,stem,supplement=False,limit=None):
  fig.suptitle('Single-gene checkpoint-pillar perturbations'+('  |  PUCH sensitivity' if supplement else ''),fontsize=18,fontweight='bold',color='#173657')
  caption=('Exploratory, post hoc analyses. Each cell changes one original CP contribution; baseline = original raw IPS S+. '
           'No multiplicity-adjusted gene-level inference. ')
- caption+=('Alternate PUCH expression preprocessing; same patients as primary PUCH, not an independent cohort.' if supplement else
-           'Hugo, Gide and Liu: saved patient pillars reproduce within 1e-8. '
-           '†Riaz: new source-based reconstruction using all 22,187 Entrez rows; historical saved baseline does not reproduce. '
-           'Its processing and discrepancy are shown in Supplementary Figure S2. PUCH: primary reconstructed TPM; alternate shown separately.')
+ if supplement:
+  caption+='Alternate PUCH expression preprocessing; same patients as primary PUCH, not an independent cohort.'
+ else:
+  caption+='Hugo, Gide and Liu: saved patient pillars reproduce within 1e-8. '
+  if riaz_mode=='source':
+   caption+=('†Riaz: new source-based reconstruction using all 22,187 Entrez rows; historical saved baseline does not reproduce. '
+             'Its processing and discrepancy are shown in Supplementary Figure S2. ')
+  else:
+   caption+='Riaz: NA because the historical saved patient-level baseline could not be reproduced. '
+  caption+='PUCH: primary reconstructed TPM; alternate shown separately.'
  fig.supxlabel(caption,fontsize=9.3,color='#425466',wrap=True)
  for ext in ('png','pdf','svg'):fig.savefig(output/f'{stem}.{ext}',dpi=300,bbox_inches='tight',facecolor='white')
  plt.close(fig)
 def main():
  p=argparse.ArgumentParser();p.add_argument('--data',type=Path,required=True);p.add_argument('--output',type=Path,default=Path('deliverables'));a=p.parse_args();a.output.mkdir(exist_ok=True,parents=True)
- d=pd.read_csv(a.data);arrays=[grid(d,COHORTS,m) for m in ['ablation','reversal']]+[grid(d,['PUCH_alt_sensitivity'],m) for m in ['ablation','reversal']]
+ d=pd.read_csv(a.data);riaz_mode=riaz_status(d);arrays=[grid(d,COHORTS,m) for m in ['ablation','reversal']]+[grid(d,['PUCH_alt_sensitivity'],m) for m in ['ablation','reversal']]
  lim=np.ceil(max(float(np.nanmax(np.abs(x))) for x in arrays)*100)/100
- draw(d,COHORTS,a.output,'CP_gene_perturbation_heatmap',limit=lim)
+ draw(d,COHORTS,a.output,'CP_gene_perturbation_heatmap',limit=lim,riaz_mode=riaz_mode)
  draw(d,['PUCH_alt_sensitivity'],a.output,'CP_gene_perturbation_PUCH_sensitivity',supplement=True,limit=lim)
 if __name__=='__main__':main()
