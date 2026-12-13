@@ -40,7 +40,7 @@ The package also provides synthetic-tested binary AUROC, paired DeLong inference
 
 The [clean-checkout public artifact check](docs/clean_checkout_preflight.md) runs without private patient records: `python scripts/check_public_release.py`. It verifies published aggregate consistency and explicitly reports remaining blockers to a complete manuscript reproduction.
 
-The [public figure export command](docs/public_figure_exports.md) rebuilds the two provenance-labeled main heatmaps and the PUCH sensitivity plot as PNG, PDF and SVG from checked-in aggregate tables. Its CI workflow provides a downloadable vector-format bundle; the private-input Riaz discrepancy and two-universe figures are outside that bundle.
+A [new CP gene–response association rerun](docs/cp_gene_association_reanalysis.md) computes 50 tests on two defined expression scales from locally held inputs and checks the source-based IPS baselines. The historical manuscript p-value procedure and private-input aggregate results are not published here; the rerun is exploratory.\n\nThe [public figure export command](docs/public_figure_exports.md) rebuilds the two provenance-labeled main heatmaps and the PUCH sensitivity plot as PNG, PDF and SVG from checked-in aggregate tables. Its CI workflow provides a downloadable vector-format bundle; the private-input Riaz discrepancy and two-universe figures are outside that bundle.
 
 ## Data and reproducibility
 
