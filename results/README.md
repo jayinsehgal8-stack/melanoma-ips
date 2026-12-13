@@ -37,3 +37,8 @@ for methods and limits. Raw expression and clinical data are not included.
 ## Archived aggregate cross-check
 
 [`tables/perturbation_prior_comparison_summary.csv`](tables/perturbation_prior_comparison_summary.csv) records the maximum differences across 200 source-recalculated modified estimates and the earlier aggregate analysis; all point estimates and pair counts agree. The bootstrap CI endpoints vary because draws were regenerated. See [the audit](../docs/aggregate_perturbation_crosscheck.md).
+
+## Original IPS package and manuscript checks
+
+- [`tables/ips_package_source_parity_summary.csv`](tables/ips_package_source_parity_summary.csv) summarizes the public Python scorer's independent patient-level pillar comparison from locally held Hugo/Gide/Liu expression. It contains only cohort aggregates; the source and original IPS definitions are not redistributed.
+- [`tables/manuscript_numerical_claim_audit.csv`](tables/manuscript_numerical_claim_audit.csv) is a reproducible *targeted* audit of reported manuscript numbers against the already published aggregate outputs. [Claim reconciliation](../docs/manuscript_claim_reconciliation.md) identifies unresolved provenance and wording conflicts.

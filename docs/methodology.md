@@ -28,3 +28,7 @@ Statistical inference should use the same eligible patients for paired AUROC con
 
 The Python package implements sample-wise standardization, IPS feature-group and pillar aggregation from a supplied gene-definition table, alias fallback, and auditable score perturbation/statistics primitives. Synthetic tests cover these functions. The PUCH workflow reproduces aggregate results from supplied local files, but does not replace the original R implementation or establish full multi-cohort reproduction.
 
+
+## Reference implementation comparison
+
+The original R IPS score has two outputs of interest: the raw four-pillar sum `AZ` used for the AUROC analysis and the clipped/rounded 0–10 IPS display map. The Python package now implements and tests both. The original R script has exact symbol lookup; the limited alias fallback used to reproduce corrected project scores is an explicitly separate preprocessing correction. [Read the reference implementation audit](ips_reference_implementation_audit.md) before claiming score parity or interpreting gene-coverage counts.

@@ -1,0 +1,42 @@
+manuscript_section,claim,manuscript_reported,independently_calculated,status,calculation_provenance
+Abstract; 3.3,S+ mean,0.463,0.46278468215,matches_at_reported_3_decimals,saved patient pillars; includes unresolved historical Riaz source preprocessing
+Abstract; 3.3,S0 mean,0.647,0.6469958561750001,matches_at_reported_3_decimals,saved patient pillars; includes unresolved historical Riaz source preprocessing
+Abstract; 3.3,S− mean,0.648,0.648202039525,matches_at_reported_3_decimals,saved patient pillars; includes unresolved historical Riaz source preprocessing
+3.3,Hugo reversal − S+,-0.03,-0.02976190479999996,matches_at_reported_3_decimals,source-verified pillars
+3.3,Riaz historical reversal − S+,0.21,0.21025641029999997,matches_at_reported_3_decimals,historical saved patient pillars
+3.3,Gide reversal − S+,0.529,0.5287878788,matches_at_reported_3_decimals,source-verified pillars
+3.3,Liu reversal − S+,0.032,0.03238704520000002,matches_at_reported_3_decimals,source-verified pillars
+Abstract; 3.4–3.5,PUCH S+,0.453,0.4529616725,matches_at_reported_3_decimals,PUCH source-based reproduced aggregate
+Abstract; 3.4–3.5,PUCH S0,0.662,0.6620209059,matches_at_reported_3_decimals,PUCH source-based reproduced aggregate
+Abstract; 3.4–3.5,PUCH S−,0.713,0.712543554,matches_at_reported_3_decimals,PUCH source-based reproduced aggregate
+Abstract; 3.4–3.5,reversal − base,0.26,0.2595818815,matches_at_reported_3_decimals,PUCH source-based reproduced aggregate
+Abstract; 3.4–3.5,omission − base,0.209,0.2090592334,matches_at_reported_3_decimals,PUCH source-based reproduced aggregate
+Abstract; 3.4–3.5,reversal − omission,0.051,0.05052264808,matches_at_reported_3_decimals,PUCH source-based reproduced aggregate
+Abstract; 3.4–3.5,reversal − base CI lower,0.059,0.05855301245,matches_at_reported_3_decimals,PUCH source-based reproduced aggregate
+Abstract; 3.4–3.5,reversal − base CI upper,0.461,0.4606107506,matches_at_reported_3_decimals,PUCH source-based reproduced aggregate
+Abstract; 3.4–3.5,reversal − omission CI lower,-0.029,-0.02859276894,matches_at_reported_3_decimals,PUCH source-based reproduced aggregate
+Abstract; 3.4–3.5,reversal − omission CI upper,0.13,0.1296380651,matches_at_reported_3_decimals,PUCH source-based reproduced aggregate
+3.4,PUCH alternate S+,0.484,0.4843205575,matches_at_reported_3_decimals,PUCH supplied-expression aggregate
+3.10,Gide IDO1 reversal ΔAUROC,0.247,0.2469696969696969,matches_at_reported_3_decimals,source-based gene perturbation
+3.10,Gide PDCD1 reversal ΔAUROC,0.232,0.2318181818181818,matches_at_reported_3_decimals,source-based gene perturbation
+3.10,Gide TIGIT reversal ΔAUROC,0.17,0.1704545454545454,matches_at_reported_3_decimals,source-based gene perturbation
+3.10,Gide CD274 reversal ΔAUROC,0.145,0.1446969696969696,matches_at_reported_3_decimals,source-based gene perturbation
+3.10,Gide CD27 reversal ΔAUROC,-0.035,-0.0348484848484848,matches_at_reported_3_decimals,source-based gene perturbation
+3.10,PUCH IDO1 reversal ΔAUROC,0.174,0.1742160278745644,matches_at_reported_3_decimals,source-based gene perturbation
+3.10,PUCH PDCD1 reversal ΔAUROC,0.021,0.0209059233449477,matches_at_reported_3_decimals,source-based gene perturbation
+3.10,PUCH TIGIT reversal ΔAUROC,0.117,0.1167247386759581,matches_at_reported_3_decimals,source-based gene perturbation
+3.10,PUCH CD274 reversal ΔAUROC,0.042,0.0418118466898954,matches_at_reported_3_decimals,source-based gene perturbation
+3.10,PUCH CD27 reversal ΔAUROC,-0.073,-0.073170731707317,matches_at_reported_3_decimals,source-based gene perturbation
+3.10,Riaz IDO1 reversal ΔAUROC,0.149,0.148717948717949,matches_at_reported_3_decimals,new Riaz source sensitivity; not historical IPS
+3.10,Riaz CTLA4 reversal ΔAUROC,0.121,0.120512820512821,matches_at_reported_3_decimals,new Riaz source sensitivity; not historical IPS
+3.10,Riaz TIGIT reversal ΔAUROC,0.108,0.107692307692308,matches_at_reported_3_decimals,new Riaz source sensitivity; not historical IPS
+3.10,Riaz CD27 reversal ΔAUROC,-0.108,-0.107692307692308,matches_at_reported_3_decimals,new Riaz source sensitivity; not historical IPS
+3.10,Gide IDO1 ablation ΔAUROC,0.108,0.1083333333333333,matches_at_reported_3_decimals,source-based gene perturbation
+3.10,PUCH IDO1 ablation ΔAUROC,0.11,0.1097560975609756,matches_at_reported_3_decimals,source-based gene perturbation
+3.10,Riaz IDO1 ablation ΔAUROC,0.085,0.0846153846153846,matches_at_reported_3_decimals,new Riaz source sensitivity; not historical IPS
+Table 3; 3.3,historical Riaz S+ AUROC,0.39,0.3897435897,matches_at_reported_3_decimals,historical saved pillars only; fails source-expression baseline gate
+Table 3 versus new Figure 3,Riaz historical versus new S+ discrepancy,0.39,0.397435897435897,different_preprocessing_unresolved,new source-based Riaz sensitivity; do not replace historical table values
+Abstract; 3.6; 3.10,learned lambda development mean AUROC,0.622,,reported_only_unverified,reported_only
+Abstract; 3.6; 3.10,four-pillar ridge development mean AUROC,0.615,,reported_only_unverified,reported_only
+Abstract; 3.6; 3.10,PUCH CYT AUROC,0.735,,reported_only_unverified,reported_only
+Abstract; 3.6; 3.10,PUCH TLS12 PCA AUROC,0.763,,reported_only_unverified,reported_only

@@ -12,6 +12,55 @@ GENE_ALIASES = {"IARS": "IARS1", "DARS": "DARS1", "SDPR": "CAVIN2"}
 PILLAR_ORDER = ("MHC", "CP", "EC", "SC")
 
 
+def validate_reference_definition(gene_definitions: pd.DataFrame) -> dict[str, object]:
+    """Check the structural assumptions of the supplied 2016 IPS gene table.
+
+    The original R script assigns features to pillars by *position*, so order
+    is part of the definition. This validates structure, not provenance or
+    redistribution rights for any particular table.
+    """
+    required = {"GENE", "NAME", "CLASS", "WEIGHT"}
+    if not required.issubset(gene_definitions.columns):
+        raise ValueError("Reference definition must have GENE, NAME, CLASS and WEIGHT")
+    d = gene_definitions.copy()
+    if len(d) != 162 or d.GENE.nunique() != 160 or d.NAME.nunique() != 26:
+        raise ValueError("Expected 162 rows, 160 unique genes and 26 feature groups")
+    groups = d.drop_duplicates("NAME")
+    expected = ["MHC"] * 10 + ["CP"] * 10 + ["EC"] * 4 + ["SC"] * 2
+    if groups.CLASS.tolist() != expected:
+        raise ValueError("Reference feature groups are not in the original R positional order")
+    if d.groupby("NAME", sort=False).CLASS.nunique().ne(1).any():
+        raise ValueError("Feature groups cannot span pillars")
+    if d.groupby("NAME", sort=False).WEIGHT.nunique().ne(1).any():
+        raise ValueError("Original feature-group weights must be constant")
+    cp = d[d.CLASS.eq("CP")]
+    cp_order = ["PDCD1", "CTLA4", "LAG3", "TIGIT", "HAVCR2", "CD274",
+                "PDCD1LG2", "CD27", "ICOS", "IDO1"]
+    if cp.GENE.tolist() != cp_order or cp.WEIGHT.tolist() != [CP_WEIGHTS[g] for g in cp_order]:
+        raise ValueError("CP gene order or original sign weights have changed")
+    duplicates = d.GENE[d.GENE.duplicated()].tolist()
+    if sorted(duplicates) != ["HLA-DPA1", "HLA-DPB1"]:
+        raise ValueError("Unexpected repeated gene in IPS feature definitions")
+    return {"definition_rows": 162, "unique_genes": 160, "feature_groups": 26,
+            "features_per_pillar": {k: expected.count(k) for k in PILLAR_ORDER},
+            "CP_gene_order": cp_order, "repeated_genes": duplicates}
+
+
+def ips_display_score(raw):
+    """Original R ipsmap: clip raw AZ to 0–3, then round to integer 0–10.
+
+    R's default round-to-even rule is used by NumPy's rint. AUROC analyses
+    use the *raw* four-pillar sum so this discrete display does not add ties.
+    """
+    x = np.asarray(raw, dtype=float)
+    if not np.isfinite(x).all():
+        raise ValueError("Raw IPS score must be finite")
+    scores = np.where(x <= 0, 0, np.where(x >= 3, 10, np.rint(x * 10 / 3))).astype(int)
+    if isinstance(raw, pd.Series):
+        return pd.Series(scores, index=raw.index, name="IPS_display")
+    return int(scores) if scores.ndim == 0 else scores
+
+
 def within_sample_zscores(expression: pd.DataFrame) -> pd.DataFrame:
     """Standardize gene rows for each sample column, using R sd's ddof=1."""
     if expression.shape[0] < 2:

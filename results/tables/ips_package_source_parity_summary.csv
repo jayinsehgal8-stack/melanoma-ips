@@ -1,0 +1,4 @@
+cohort,n_reference_patients,n_matching_all_four_pillars_and_raw_Splus,absolute_tolerance,max_pillar_abs_error,max_raw_Splus_abs_error,n_standardization_rows,alias_fallback_used,n_distinct_discrete_IPS_display_scores
+Hugo,26,26,1e-08,1.0547118733938987e-15,6.661338147750939e-16,25268,,7
+Gide,73,73,1e-08,1.1524114995609125e-13,4.6629367034256575e-14,22298,,4
+Liu,102,102,1e-08,4.929390229335695e-14,1.9984014443252818e-14,20848,SDPR->CAVIN2,5
