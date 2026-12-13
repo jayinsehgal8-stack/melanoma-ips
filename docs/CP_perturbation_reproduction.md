@@ -25,10 +25,18 @@ python scripts/recalculate_perturbations.py --inputs /path/to/local-inputs --out
 python scripts/render_heatmap.py --data results/tables/gene_perturbations_five_cohorts_with_Riaz_reconstruction.csv --output /path/to/private-output
 ```
 
-To regenerate the public Riaz-inclusive table, a separately audited Riaz source-based perturbation CSV is also required:
+To independently reconstruct Riaz aggregate estimates from the local, permitted hg19 FPKM, current NCBI gene-info mapping, IPS gene definitions and saved reference table, run:
 
 ```bash
-python scripts/build_combined_figure_data.py --historical /path/to/private-output/gene_perturbations_five_cohorts.csv --riaz /path/to/private-riaz-output/riaz_new_gene_perturbations.csv --output /path/to/private-output/combined.csv
+python scripts/reconstruct_riaz_source.py --expression /path/to/GSE91061_hg19_FPKM.csv.gz --gene-info /path/to/Homo_sapiens.gene_info.gz --genes /path/to/IPS_genes.txt --reference /path/to/final_patient_level_scores_all_cohorts.csv --output /path/to/private-output/riaz_source_perturbations.csv
 ```
 
-The table-building script consumes new Riaz analysis results; it does not independently regenerate them. Riaz source inputs and the R analysis environment are not yet bundled with this public repo. Regeneration of every public figure and the new Riaz CIs from a clean checkout is therefore **not yet established**. Patient-level comparison data needed by `render_riaz_provenance.py` must also be obtained locally. Review each CSV's `validation_status` and the figure captions before reuse.
+The script writes 80 aggregate rows (40 per gene universe) and an anonymous JSON audit. Its 80 AUROC and delta results were checked against the separately supplied R analysis to floating-point precision; its independently drawn bootstrap intervals can differ. The sensitivity variant first computes TPM on **all** 22,187 rows, then removes the 122 currently unmapped rows only from the standardization universe. The historical baseline fails the patient-level gate under both universes.
+
+To regenerate the Riaz-inclusive table from that independently derived aggregate CSV:
+
+```bash
+python scripts/build_combined_figure_data.py --historical /path/to/private-output/gene_perturbations_five_cohorts.csv --riaz /path/to/private-output/riaz_source_perturbations.csv --output /path/to/private-output/combined.csv
+```
+
+The table-building script consumes Riaz analysis results; it does not independently regenerate them. Riaz source inputs are not bundled with this public repo. The original published Riaz confidence intervals came from an independently seeded R bootstrap, so re-running the Python script can yield different interval limits even though AUROC point estimates match. Full byte-for-byte clean-checkout reproduction of every public figure is therefore **not established**. Patient-level comparison data needed by `render_riaz_provenance.py` must also be obtained locally. Review each CSV's `validation_status` and the figure captions before reuse.
