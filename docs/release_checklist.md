@@ -31,7 +31,11 @@
   and compared against all 200 matching archived point estimates and pair
   transitions; bootstrap CI limits use new draws. The historical Riaz baseline
   remains unresolved, so the full item is still open.
-- [ ] Audit gene-response and inflammation-marker multiplicity families.\n  A source-based 50-test gene–response rerun script is available with two fixed\n  expression scales, Holm correction, and label-permutation checks; the historical\n  analysis code/p-values, independent manuscript reconciliation, and inflammation\n  marker family are still missing.
+- [ ] Audit gene-response and inflammation-marker multiplicity families.
+  New, separately specified 50-test gene–response and 40-test inflammation-marker
+  scripts rerun from locally held source expression, with documented multiplicity
+  correction and permutation sensitivity. The original manuscript test rules,
+  per-test outputs, and reconciliation remain unavailable.
 - [ ] Recover and execute LOCO ridge/model-selection code and published
   biomarker comparator analyses.
 - [ ] Add reproducible figure-generation scripts and approved figures.
