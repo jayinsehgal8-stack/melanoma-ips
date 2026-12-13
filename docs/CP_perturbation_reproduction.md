@@ -40,3 +40,7 @@ python scripts/build_combined_figure_data.py --historical /path/to/private-outpu
 ```
 
 The table-building script consumes Riaz analysis results; it does not independently regenerate them. Riaz source inputs are not bundled with this public repo. The original published Riaz confidence intervals came from an independently seeded R bootstrap, so re-running the Python script can yield different interval limits even though AUROC point estimates match. Full byte-for-byte clean-checkout reproduction of every public figure is therefore **not established**. Patient-level comparison data needed by `render_riaz_provenance.py` must also be obtained locally. Review each CSV's `validation_status` and the figure captions before reuse.
+
+## Independent cross-check of other cohorts
+
+The [aggregate comparison script](../scripts/compare_prior_perturbations.py) verifies all 200 source-recalculated modification estimates across Hugo, Gide, Liu and two PUCH representations against the archived earlier aggregate CSV, with a three-cohort baseline gate independently checked from expression. The [cross-check report](aggregate_perturbation_crosscheck.md) describes numerical tolerances and differences in bootstrap intervals. Historical Riaz perturbations remain unavailable; the Riaz-inclusive display uses a distinctly labeled new source-based analysis.

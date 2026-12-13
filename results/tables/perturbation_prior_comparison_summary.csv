@@ -1,0 +1,6 @@
+cohort,matched_perturbations,max_abs_AUROC_or_delta_difference,max_abs_pair_count_difference,max_abs_bootstrap_CI_limit_difference,point_and_pair_counts_match,point_tolerance,bootstrap_interval_note
+Hugo,40,1.1102230246251565e-16,0.0,0.0059523809523810145,True,1e-10,"new paired class-stratified draws, seed 20261207; bounds need not match"
+Gide,40,1.1102230246251565e-16,0.0,0.007575757575757597,True,1e-10,"new paired class-stratified draws, seed 20261207; bounds need not match"
+Liu,40,2.0122792321330962e-16,0.0,0.0024090363854458036,True,1e-10,"new paired class-stratified draws, seed 20261207; bounds need not match"
+PUCH,40,2.0816681711721685e-16,0.0,0.008710801393728207,True,1e-10,"new paired class-stratified draws, seed 20261207; bounds need not match"
+PUCH_alt_sensitivity,40,2.0122792321330962e-16,0.0,0.005226480836237002,True,1e-10,"new paired class-stratified draws, seed 20261207; bounds need not match"

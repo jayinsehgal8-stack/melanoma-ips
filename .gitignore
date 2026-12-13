@@ -33,3 +33,8 @@ dist/
 .venv/
 venv/
 .DS_Store
+
+# Patient-level audits and local input-fingerprint reports
+baseline_reconstruction_audit.csv
+riaz_baseline_comparison.csv
+*.audit.json

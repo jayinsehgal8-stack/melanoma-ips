@@ -31,3 +31,7 @@ number or archived output alone is not evidence of independent reproduction.
    every published numerical display from documented inputs.
 
 The identifier-free [development baseline summary](../results/tables/development_baseline_reconstruction_summary.csv) can be regenerated locally using [the source-expression audit script](../scripts/reproduce_development_baselines.py); patient-level reference scores are never written to the public output. Riaz is excluded from this verified baseline gate.
+
+The [aggregate prior-analysis cross-check](../results/tables/perturbation_prior_comparison_summary.csv) covers 200 modified source-derived estimates across Hugo, Gide, Liu and two PUCH representations. Point AUROCs and pair transitions agree; fresh bootstrap limits can differ. This comparison does not make Riaz's historical baseline reproducible.
+
+The [manuscript display inventory](manuscript_display_inventory.md) distinguishes available aggregate figure scripts from reported-only learned-model and comparator tables.
