@@ -1,0 +1,28 @@
+name: Public CP figure exports
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  figure-exports:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install analysis dependencies
+        run: python -m pip install -e '.[analysis]'
+      - name: Export PNG, PDF and SVG from public aggregate tables
+        run: python scripts/export_public_figures.py --output figure_exports
+      - name: Upload public figure exports
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-cp-figure-exports
+          path: figure_exports/
+          if-no-files-found: error
+          retention-days: 14
