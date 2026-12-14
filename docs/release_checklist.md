@@ -37,7 +37,9 @@
   correction and permutation sensitivity. The original manuscript test rules,
   per-test outputs, and reconciliation remain unavailable.
 - [ ] Recover and execute LOCO ridge/model-selection code and published
-  biomarker comparator analyses.
+  biomarker comparator analyses. A new, explicitly distinct fixed-grid one-parameter
+  CP LOCO rerun now has executable code and synthetic leakage checks, but the
+  historical trained-model implementations and held-out predictions are still missing.
 - [ ] Add reproducible figure-generation scripts and approved figures.
   CP heatmaps regenerate from aggregate tables with CI checks; the full
   manuscript display set and the reported-only learned models still require audit.

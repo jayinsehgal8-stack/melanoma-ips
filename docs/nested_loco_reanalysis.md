@@ -97,3 +97,7 @@ add the newly authored analysis script/configuration, software versions,
 fold assignments, tuning grid and selection details, bootstrap procedure,
 frozen coefficients, and permitted aggregate outputs. Do not add patient-level
 clinical or expression records to the public repository.
+
+## Separate executable one-parameter rerun
+
+A [newly specified fixed-grid CP-coefficient LOCO script](independent_cp_lambda_loco.md) is available using locally held saved pillars and optional source-based Riaz/PUCH sensitivity inputs. It uses its own documented grid and criterion; its outputs do not reproduce or replace the historical learned-model rows and bootstrap intervals listed above.
