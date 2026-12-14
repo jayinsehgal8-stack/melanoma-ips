@@ -73,7 +73,7 @@ local saved pillar table with [`recompute_architectures_from_saved_pillars.py`](
 
 See [the original IPS implementation audit](docs/ips_reference_implementation_audit.md) for the R-to-Python feature comparison and the [manuscript claim reconciliation](docs/manuscript_claim_reconciliation.md) for checked draft numbers and unresolved claims. [Copy-ready manuscript corrections](docs/manuscript_replacement_passages.md) address the specific conflicting passages while preserving historical Riaz provenance. See [manuscript display inventory](docs/manuscript_display_inventory.md) for which draft tables and figures are independently reproducible and which remain reported-only.
 
-## Scientific limitations
+A [new one-parameter CP coefficient LOCO rerun](docs/independent_cp_lambda_loco.md) uses training-cohort-only selection and separate historical versus new-source Riaz sensitivity. It is a defined exploratory rerun; original ridge/elastic-net predictions and model code have not been recovered.\n\n## Scientific limitations
 
 - Riaz has an alternative reconstruction and perturbation sensitivity analysis, but historical patient-level pillar agreement remains unresolved. The original historical AUROC is 0.390, whereas the newly reconstructed original AUROC is approximately 0.397; these must remain provenance-labeled.
 - PUCH TPM was reconstructed from values interpreted as log2(FPKM+1); original RSEM gene-level outputs were not directly verified.
