@@ -8,7 +8,7 @@ import pytest
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
-from independent_loco_cp_lambda import as_arrays, auroc_for_lambda, outer_loco, select_lambda  # noqa: E402
+from independent_loco_cp_lambda import analyze, as_arrays, auroc_for_lambda, outer_loco, select_lambda  # noqa: E402
 
 
 def synthetic_cohorts():
@@ -45,3 +45,21 @@ def test_fixed_tie_break_and_saved_score_arithmetic():
     assert len(y)==len(cp)==len(s0)==4
     with pytest.raises(AssertionError):
         as_arrays(frame.assign(original_IPS_rawAZ=[0,3,5,7]))
+
+
+def test_puch_preprocessing_sensitivity_cannot_change_training_lambda():
+    fixtures=synthetic_cohorts()
+    records=[]
+    for name,(y,s0,cp) in fixtures.items():
+        for i in range(len(y)):
+            records.append(dict(cohort=name,patient=f'{name}_{i}',response=y[i],
+                                MHC=s0[i],EC=0.,SC=0.,CP=cp[i]))
+    y,s0,cp=fixtures['Hugo']
+    result=analyze(pd.DataFrame(records),puch={'PUCH_external_TPM':(y,s0,cp),
+                                              'PUCH_alt_same_patients':(y,s0,-cp)},
+                   grid=np.array([-1.,0.,1.]))
+    pu=result.loc[result.cohort.str.startswith('PUCH')]
+    assert len(pu)==2
+    assert pu.selected_lambda.nunique()==1
+    assert pu.training_selection_score.nunique()==1
+    assert pu.heldout_original_AUROC.nunique()==2

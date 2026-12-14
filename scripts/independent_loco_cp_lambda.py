@@ -111,20 +111,28 @@ def source_riaz(saved: pd.DataFrame, source: pd.DataFrame, public: pd.DataFrame 
 
 
 def puch_source(expression: pd.DataFrame, clinical: pd.DataFrame,
-                genes: pd.DataFrame, public: pd.DataFrame) -> tuple:
+                genes: pd.DataFrame, public: pd.DataFrame,
+                *, representation: str = 'PUCH') -> tuple:
     if len(expression.columns)!=55 or not set(expression.columns).issubset(clinical.index):
         raise ValueError('Expected 55 matched PUCH source samples')
-    fpkm=np.exp2(expression)-1
-    p,meta=calculate(fpkm,genes,list(expression.columns),'FPKM-to-TPM',ALIASES)
+    if representation=='PUCH':
+        frame=np.exp2(expression)-1
+        transform='FPKM-to-TPM'
+    elif representation=='PUCH_alt_sensitivity':
+        frame=expression
+        transform='already-log2'
+    else:
+        raise ValueError('Unknown PUCH expression representation')
+    p,meta=calculate(frame,genes,list(expression.columns),transform,ALIASES)
     y=(clinical.loc[expression.columns,'response']>0).to_numpy(dtype=int)
-    pub=public.loc[public.cohort.eq('PUCH')]
+    pub=public.loc[public.cohort.eq(representation)]
     if len(pub)!=40 or not (pub.n==len(y)).all() or not (pub.responders==y.sum()).all() or not np.isclose(auroc_for_lambda((y,p[['MHC','EC','SC']].sum(axis=1).to_numpy(),p.CP.to_numpy()),1.),pub.Splus_AUROC.iloc[0],atol=1e-10,rtol=0):
         raise ValueError('PUCH source baseline differs from public perturbation table')
     return y,p[['MHC','EC','SC']].sum(axis=1).to_numpy(),p.CP.to_numpy()
 
 
 def analyze(saved: pd.DataFrame, *, riaz_new: pd.DataFrame | None = None,
-            puch: tuple | None = None, grid: np.ndarray = GRID,
+            puch: dict[str,tuple] | None = None, grid: np.ndarray = GRID,
             public_source: pd.DataFrame | None = None) -> pd.DataFrame:
     if not {'cohort','patient'}.issubset(saved):
         raise ValueError('Saved score table must contain cohort and patient identifiers')
@@ -142,15 +150,18 @@ def analyze(saved: pd.DataFrame, *, riaz_new: pd.DataFrame | None = None,
         all_rows.extend(outer.to_dict('records'))
         full_lambda,full_score=select_lambda(cohorts,grid)
         if puch is not None:
-            y,s0,cp=puch
-            all_rows.append(dict(scenario=label,cohort='PUCH_external',n=len(y),responders=int(y.sum()),
-                                 training_cohort_count=len(cohorts),selected_lambda=full_lambda,
-                                 training_selection_score=full_score,
-                                 heldout_selected_AUROC=auroc_for_lambda(puch,full_lambda),
-                                 heldout_original_AUROC=auroc_for_lambda(puch,1.),
-                                 heldout_omission_AUROC=auroc_for_lambda(puch,0.),
-                                 heldout_reversal_AUROC=auroc_for_lambda(puch,-1.),
-                                 model_status='new_exploratory_protocol_not_historical_model'))
+            for representation,values in puch.items():
+                if representation not in ('PUCH_external_TPM','PUCH_alt_same_patients'):
+                    raise ValueError('Unknown PUCH evaluation representation')
+                y,s0,cp=values
+                all_rows.append(dict(scenario=label,cohort=representation,n=len(y),responders=int(y.sum()),
+                                     training_cohort_count=len(cohorts),selected_lambda=full_lambda,
+                                     training_selection_score=full_score,
+                                     heldout_selected_AUROC=auroc_for_lambda(values,full_lambda),
+                                     heldout_original_AUROC=auroc_for_lambda(values,1.),
+                                     heldout_omission_AUROC=auroc_for_lambda(values,0.),
+                                     heldout_reversal_AUROC=auroc_for_lambda(values,-1.),
+                                     model_status='new_exploratory_protocol_not_historical_model'))
     return pd.DataFrame(all_rows)
 
 
@@ -175,9 +186,12 @@ def main() -> None:
     public=pd.read_csv(args.public_perturbations)
     puch=None
     if args.puch_expression is not None:
-        puch=puch_source(pd.read_csv(args.puch_expression,index_col=0),
-                         pd.read_csv(args.puch_clinical,index_col=0),pd.read_csv(args.genes,sep='\t'),
-                         public)
+        expression=pd.read_csv(args.puch_expression,index_col=0)
+        clinical=pd.read_csv(args.puch_clinical,index_col=0)
+        genes=pd.read_csv(args.genes,sep='\t')
+        puch={'PUCH_external_TPM':puch_source(expression,clinical,genes,public,representation='PUCH'),
+              'PUCH_alt_same_patients':puch_source(expression,clinical,genes,public,
+                                                   representation='PUCH_alt_sensitivity')}
     riaz=pd.read_csv(args.riaz_source_scores) if args.riaz_source_scores is not None else None
     result=analyze(saved,riaz_new=riaz,puch=puch,public_source=public)
     args.output.parent.mkdir(parents=True,exist_ok=True)
