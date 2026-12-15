@@ -12,8 +12,9 @@
   source-provenance uncertainty.
 - [x] Recompute development-cohort architecture AUROCs from the saved pillar
   table and check S+ arithmetic; keep the patient-level table local.
-- [ ] Review third-party code and data redistribution rights; choose a license
-  for newly authored code.
+- [x] Choose MIT terms for newly authored repository code.
+  Third-party code, datasets, IPS definitions, and results are excluded unless
+  separately cleared; the broader redistribution-rights review remains open.
 - [ ] Verify complete IPS feature hierarchy, gene aliases, weights, and missing
   feature handling against the original reference implementation.
   Structural gene/feature/pillar and score-map checks are now documented, and
@@ -22,10 +23,14 @@
   remain pending.
 - [ ] Record complete source manifests, checksums, expression units, patient
   matching, and eligibility criteria for all cohorts.
+  Riaz sensitivity inputs and processing are now recorded; the all-cohort
+  manifest remains incomplete.
 - [ ] Reproduce Hugo, Riaz, Gide, and Liu patient-level pillars against saved
   references; retain Riaz's alternative reconstruction as sensitivity-only.
   Hugo 26/26, Gide 73/73 and Liu 102/102 now pass the source-expression
   baseline gate. Riaz historical pillars still fail and remain sensitivity-only.
+  The supplied bundle contains a prior R 4.3.3 run; this environment lacked
+  Rscript, so the repository-adapted script was not freshly executed.
 - [ ] Validate the original ten-gene perturbation analysis end to end.
   Hugo/Gide/Liu and both PUCH preprocessing variants have been source-recalculated
   and compared against all 200 matching archived point estimates and pair

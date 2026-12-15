@@ -49,3 +49,27 @@ remain archived claims until their inputs and code are recovered.
 5. Regenerate manuscript tables and figures from documented inputs and scripts.
 6. Add only outputs cleared for redistribution; never upload patient-level
    expression, labels, or predictions to this public repository.
+
+## Riaz source-based sensitivity input manifest
+
+These inputs are from the private `riaz_r_codex_bundle`; files and patient-level
+outputs remain outside the repository. The listed digests identify the exact
+inputs.
+
+| Input | Version/units and role | SHA-256 |
+| --- | --- | --- |
+| `source/riaz_hg19_fpkm.csv.gz` | Supplied hg19 Entrez FPKM matrix; 22,187 rows × 109 columns | `987c7637e72ff5ad9c9630b0ee959064713cd8f57348d05003fb85a2f4cc43d5` |
+| `source/Homo_sapiens.gene_info.gz` | Current NCBI annotation, not historical Riaz mapping | `fe3b04f84ee1b7fb77bdc452f0bc3253b0715d718cb5dc7f273ed6a518ef9d33` |
+| `reference/final_patient_level_scores_all_cohorts.csv` | Saved patient scores and response labels | `265236ea3ef7cba956827f52eb7782f8f6541939e40a9bc42526abbf8fdb2a12` |
+| `ips/IPS_genes.txt` | Supplied 162-row IPS feature definition | `fe55970b3d0e9db813ff7849b0a29b2db05353ba1f60b0c9bf3b01b5d7f5ab56` |
+
+The 49 Riaz records with labels were matched to one unique pretreatment
+expression column containing the patient identifier and `_Pre_`. Of 51 such
+columns, 49 matched uniquely; 10 labels were CR/PR and 39 SD/PD. This is the
+available analysis set, not a recovered original eligibility procedure.
+Transformations were FPKM to TPM per sample over all 22,187 rows, then
+`log2(TPM + 1)` and within-sample z-scores. The primary standardization uses all
+rows; the sensitivity standardizes the 22,065 currently mapped rows while
+retaining the original TPM denominator. The local SHA manifest covers all 13
+input and code files and was verified; it is not committed because the bundle
+includes patient-level materials.
