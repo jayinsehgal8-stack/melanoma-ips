@@ -88,5 +88,5 @@ See [CITATION.cff](CITATION.cff) for a provisional software citation. No manuscr
 
 ## Release and permissions
 
-This repository is currently **public**. Do not commit source clinical records, unlicensed third-party code/data, or identifiable patient-level outputs. A license for newly authored code will be chosen after reviewing provenance and third-party permissions.
+This repository is currently **public**. The root MIT license covers only original code and documentation authored for this repository. It does not grant rights to third-party code, datasets, clinical or patient-level data, or the original IPS definitions. Public availability alone does not establish redistribution rights; see [`docs/license_scope.md`](docs/license_scope.md). Do not commit source clinical records or identifiable patient-level outputs.
 
