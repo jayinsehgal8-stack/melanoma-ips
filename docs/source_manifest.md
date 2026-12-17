@@ -11,13 +11,16 @@ workbooks, and third-party source files are not copied into this public repo.
 | --- | --- | --- |
 | `mel_puch_exp_data.csv` | 20,293-gene expression matrix with 55 samples | Not committed; exact content matches the blob in the authors' public data repo |
 | `mel_puch_cli_data.csv` | 60 sample-level response/treatment records; 55 match the matrix | Not committed; exact content matches the blob in the authors' public data repo |
-| `IPS_genes.txt` | 162-row reference table defining 160 unique genes and 26 features | Not committed; original redistribution terms were not supplied |
-| `IPS.R` | Original ICBI reference implementation | Not committed; source header identifies ICBI copyright and no license was supplied |
+| `IPS_genes.txt` | 162-row reference table defining 160 unique genes and 26 features; exact match to upstream ICBI at commit `ac95e6f573a8d3138a161c99e806316065b42faf` | Not committed; upstream repository contains a BSD-3-Clause license; preserve its notices and disclaimer if redistributing |
+| `IPS.R` | Original ICBI reference implementation at the same upstream commit | Not committed; upstream repository contains a BSD-3-Clause license; preserve its notices and disclaimer if redistributing |
 
-The authors' data repository is linked from [`data/README.md`](../data/README.md).
-Its GitHub metadata has no declared license. Public access does not establish
-redistribution rights. SHA-256 hashes of the local PUCH inputs used for the
-aggregate output are included in `results/tables/puch_architecture_reproduced.csv`.
+The upstream [ICBI license](https://github.com/icbi-lab/Immunophenogram/blob/ac95e6f573a8d3138a161c99e806316065b42faf/LICENSE)
+is BSD-3-Clause; the supplied [IPS gene table](https://github.com/icbi-lab/Immunophenogram/blob/ac95e6f573a8d3138a161c99e806316065b42faf/IPS_genes.txt)
+matches that commit byte-for-byte. This is separate from the authors' PUCH
+[`ims_gene_signature` data repository](../data/README.md), whose GitHub metadata
+has no declared license. Public access does not establish redistribution
+rights for those cohort files. SHA-256 hashes of the local PUCH inputs used for
+the aggregate output are included in `results/tables/puch_architecture_reproduced.csv`.
 
 ## Other supplied materials, retained locally
 
@@ -57,13 +60,41 @@ remain outside this repository.
 
 The exact supplied IPS feature table used by these audits is 3,153 bytes,
 SHA-256 `fe55970b3d0e9db813ff7849b0a29b2db05353ba1f60b0c9bf3b01b5d7f5ab56`.
-It defines 160 unique genes and 26 feature groups; rights to redistribute the
-original definitions remain unverified. The all-cohort manifest is therefore
-still incomplete: upstream version identifiers, author-defined inclusion and
+It defines 160 unique genes and 26 feature groups and matches the upstream ICBI
+file at the commit above. The upstream BSD-3-Clause terms are separate from
+this project's MIT license. The all-cohort manifest is still incomplete:
+upstream version identifiers, author-defined inclusion and
 exclusion criteria, original quantification provenance, and licensing/permission
 evidence are not available for every cohort. Riaz's current-annotation sensitivity
 inputs are documented separately below and must not be used as a substitute for
 its missing historical mapping and 20,716-gene universe.
+
+## Public Riaz analysis source
+
+NCBI GEO describes GSE91061 as 109 samples (51 pretreatment and 58 on-treatment),
+with an hg19 Entrez-ID matrix and normalized FPKM produced using DESeq2 1.12.4.
+The public [Riaz Table S6A script](https://github.com/riazn/bms038_analysis/blob/137111c38a32f8626ee6a436e14ac667bd31b1e7/rnaseq/TableS6.A.R)
+uses `org.Hs.eg.db::mapIds(..., multiVals="first")` to annotate differential-
+expression results and applies count/variance filters for that analysis. It
+also excludes four pretreatment samples for that analysis. These details
+document a related RNA-seq workflow, not the IPS scoring mapping or eligibility
+rules: the script does not supply the historical 20,716-gene IPS universe or
+show that its DEG filters were used for IPS scoring. See the
+[GSE91061 record](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE91061)
+and keep this evidence separate from the Riaz source-based sensitivity.
+
+## PUCH processing provenance discrepancy
+
+The PUCH paper reports GRCh37 alignment with STAR, gene-level FPKM quantification
+with RSEM, log2 transformation, and a further normalization that subtracts the
+mean of 20 housekeeping-gene log2 values. The public
+[`load_data.py`](https://github.com/xmuyulab/ims_gene_signature/blob/275be3c340e4cba698d085bc1a875b92dd45602c/src/load_data.py)
+docstring describes the input as quantile-normalized, but its loader does not
+perform quantile normalization; it conditionally applies `log2(x+1)` when the
+loaded values exceed its threshold. The available paper documentation and
+loader therefore do not fully reconcile how the supplied matrix relates to
+the paper's housekeeping normalization. The local TPM reconstruction remains a
+separately specified sensitivity and does not resolve that provenance question.
 
 ## Reproduction priorities
 

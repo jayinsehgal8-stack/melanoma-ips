@@ -11,6 +11,17 @@ The attached `JAYIN LOOK ITS RIAZ` archive supplies a current NCBI gene annotati
 
 The archive does **not** contain the historical 20,716-gene scoring list or the original Entrez-to-symbol mapping/filtering procedure. The current NCBI annotation is not a substitute for that historical mapping. Treat these results as a separately labeled sensitivity analysis and keep them out of reference-matched primary cohort summaries.
 
+## What the public Riaz analysis code establishes
+
+The authors' public [`rnaseq/TableS6.A.R`](https://github.com/riazn/bms038_analysis/blob/137111c38a32f8626ee6a436e14ac667bd31b1e7/rnaseq/TableS6.A.R)
+script documents a related differential-expression workflow. It uses
+`org.Hs.eg.db::mapIds` with `multiVals="first"` when annotating differential-
+expression result rows, applies count/variance filters for that analysis, and
+excludes four pretreatment samples from that differential-expression run. This
+is useful provenance for that specific RNA-seq analysis, but it does **not**
+establish the mapping, gene universe, or eligibility used for the historical
+IPS patient scores. The 20,716-gene scoring universe remains unrecovered.
+
 ## Run locally
 
 Unzip `JAYIN LOOK ITS RIAZ.zip`, then extract its nested `riaz_ips_r_project.zip`. The nested `riaz_r_codex_bundle` directory is the input root. Run from a repository checkout:
