@@ -39,4 +39,22 @@ The [manuscript display inventory](manuscript_display_inventory.md) distinguishe
 
 A [Python package audit](../results/tables/ips_package_source_parity_summary.csv) independently matches all four saved pillars plus raw S+ for Hugo 26/26, Gide 73/73 and Liu 102/102 from original expression. [Reference-code structural checks](ips_reference_implementation_audit.md) also distinguish the original R positional group layout, the project's alias correction and the original 0–10 display map. The original R script was reviewed but not executed during this audit. A [draft manuscript claim ledger](../results/tables/manuscript_numerical_claim_audit.csv) checks selected reported numbers; it does not verify the learned-model and biomarker-comparator analyses.
 
+On 2026-12-17, the source baseline and package scorer were freshly rerun from
+the supplied local Hugo, Gide, and Liu matrices: all 201 saved pillar sets
+matched within absolute 1e-8. The ten-gene perturbation rerun reproduced all
+200 archived point-estimate comparisons across those three cohorts and both
+PUCH representations (maximum absolute differences were zero at printed
+precision); bootstrap intervals used new draws. The 100-test CP gene/response
+and 80-row checkpoint/marker exploratory panels also reran with 100,000 shared
+permutations per cohort and expression scale (Holm families of 50 and BH
+families of 40 tests per scale, respectively) and aggregate-only private outputs. Their historical
+test-family definitions and manuscript-level p-values remain unreconciled. A
+four-cohort fixed-grid CP LOCO exploratory run completed from saved pillars; it
+is not the manuscript's learned ridge/elastic-net analysis. The Python source
+Riaz reconstruction freshly failed the historical score gate (0/49 patients
+matching all five saved quantities) and remains sensitivity-only. These local
+derived outputs are not committed. In this workspace `pytest` and `Rscript`
+were unavailable, so the test suite and repository-adapted R workflow were not
+freshly run here; the archived R log is not represented as a fresh execution.
+
 The [clean-checkout preflight](clean_checkout_preflight.md) runs in CI using checked-in aggregate data and figure files, and reports the scientific tasks still incomplete. Passing it does not establish full manuscript reproduction.
