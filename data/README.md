@@ -16,9 +16,13 @@ The PUCH expression and clinical files match the files in the authors'
 - `mel_puch_cli_data.csv`
 
 The original IPS gene definitions are a separate required input. The supplied
-`IPS_genes.txt` has no redistribution terms in the uploaded copy, so it is not
-bundled here. The source authors' GitHub repository has no declared license;
-public availability alone is not permission to redistribute its data.
+`IPS_genes.txt` is an exact match to the file in the upstream
+[`icbi-lab/Immunophenogram` repository](https://github.com/icbi-lab/Immunophenogram/tree/ac95e6f573a8d3138a161c99e806316065b42faf),
+which contains a BSD-3-Clause license. The original file is not bundled here;
+any future reuse must preserve the separate upstream license notices and
+disclaimer. This does not change the licensing status of the PUCH authors'
+`ims_gene_signature` data repository, which has no declared license. Public
+availability alone is not permission to redistribute those cohort data.
 
 To reproduce the aggregate table, obtain permitted copies locally and run the
 command in [PUCH reproduction](../docs/PUCH_reproduction.md). The command

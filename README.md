@@ -1,60 +1,42 @@
-# Checkpoint-Pillar Weighting and IPS Transportability in Melanoma Immunotherapy
+# Checkpoint-Pillar Weighting in Melanoma Immunotherapy
 
-Computational research code and reproducibility materials for an **exploratory, retrospective** evaluation of the Charoentong Immunophenoscore (IPS) in melanoma immune-checkpoint inhibitor cohorts.
+This repository contains Python analysis tools and an exploratory reproducibility audit of the Immunophenoscore (IPS) in melanoma immune-checkpoint inhibitor cohorts.
 
-**Repository status:** reproducibility scaffold with independently reconstructed Hugo/Gide/Liu IPS baselines, PUCH source-based aggregates, and exploratory gene-perturbation tables and figures. **Not a fully reproduced manuscript release.** Do not use the scores for clinical decision-making.
+**Scoped deliverable:** a tested scoring/statistics package, source-based checks for cohorts where matching reference scores are available, aggregate PUCH analyses, exploratory perturbation analyses, and a clean-checkout public-artifact check. **This is not a full reproduction of the manuscript.** The remaining manuscript-level work is summarized in the [reproduction checklist](docs/release_checklist.md).
 
-## Research question
+## What is included
 
-Does changing the signed checkpoint/immunomodulator (CP) pillar alter IPS discrimination of objective response (CR/PR versus SD/PD)?
+- IPS pillar scoring, fixed architecture comparisons, and statistical utilities, with synthetic tests.
+- Patient-level agreement with saved IPS pillars for Hugo (26/26), Gide (73/73), and Liu (102/102), within an absolute tolerance of `1e-8`.
+- Aggregate PUCH architecture AUROCs from supplied-expression and reconstructed-TPM representations.
+- Source-based gene-perturbation and association workflows, clearly labeled exploratory where original manuscript methods or reference outputs are missing.
+- CI checks for tests, public aggregate artifacts, and figure exports.
 
-The evaluated raw-score architectures are:
-- Original: `S+ = MHC + CP + EC + SC`
-- CP omission: `S0 = MHC + EC + SC`
-- CP reversal: `S- = MHC - CP + EC + SC`
+## Architecture results
 
-### Cohort-level AUROCs and verification status
+| Cohort / scenario | n | S+ | S0 | S− | Evidence status |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Hugo | 26 | 0.667 | 0.702 | 0.637 | Source-based pillars match saved reference |
+| Riaz, historical reported values | 49 | 0.390 | 0.562 | 0.600 | Historical patient-level scoring not reproduced |
+| Gide | 73 | 0.298 | 0.802 | 0.827 | Source-based pillars match saved reference |
+| Liu | 102 | 0.497 | 0.522 | 0.529 | Source-based pillars match saved reference |
+| PUCH, reconstructed TPM | 55 | 0.453 | 0.662 | 0.713 | Aggregate source-based reconstruction |
 
-| Cohort | n | S+ AUROC | S0 AUROC | S- AUROC |
-| --- | ---: | ---: | ---: | ---: |
-| Hugo | 26 | 0.667 | 0.702 | 0.637 |
-| Riaz | 49 | 0.390 | 0.562 | 0.600 |
-| Gide | 73 | 0.298 | 0.802 | 0.827 |
-| Liu | 102 | 0.497 | 0.522 | 0.529 |
-| PUCH (reconstructed TPM) | 55 | 0.453 | 0.662 | 0.713 |
+The separate Riaz source-based sensitivity has S+ AUROC approximately `0.397`; it is not a replacement for the historical `0.390` result. PUCH is an exploratory external evaluation with unresolved preprocessing provenance. These analyses are not for clinical decision-making. See [results and provenance](docs/reproducibility_status.md).
 
-The four development-cohort AUROCs have been recomputed from saved patient-level pillars. Hugo, Gide, and Liu pillars have also been independently regenerated from source expression at the 1e-8 patient-level tolerance. The historical Riaz baseline remains unresolved; the Riaz row above records historical reported estimates, while the new source-based Riaz original AUROC is approximately 0.397. PUCH is an exploratory external evaluation with preprocessing uncertainty. The supplied-expression and reconstructed-TPM AUROCs have been independently regenerated from matching source files; the reconstructed-TPM reversal-versus-omission difference was +0.051 (95% CI -0.029 to +0.130), so additional benefit from reversal was **not established**. See [development-score reaggregation](docs/development_score_reproduction.md) and [PUCH reproduction](docs/PUCH_reproduction.md).
-
-## Getting started
+## Run the public checks
 
 Requires Python 3.10 or newer.
 
 ```bash
-python -m pip install -e ".[dev]"
-python -m pytest
+python -m pip install -e ".[dev,analysis]"
+python -m pytest -q
+python scripts/check_public_release.py
 ```
 
-`src/melanoma_ips/ips.py` implements within-sample standardization, feature-group/pillar scoring from a supplied IPS gene table, gene-alias fallback, and the three fixed architectures. Synthetic tests cover the scorer, the original positional IPS definition, and the discrete 0–10 display map. The implementation reproduced PUCH aggregate AUROCs from the supplied source matrix; the separate expression-audit script reproduces Hugo, Gide, and Liu pillars at the patient level. Historical Riaz preprocessing remains unresolved. See [reproducibility status](docs/reproducibility_status.md).
+The preflight checks public aggregate tables and figures without patient-level inputs. Source-expression analyses require permitted local files; raw expression, clinical records, patient identifiers, and patient-level predictions are not included in this repository. See [data access](data/README.md) and the [source manifest](docs/source_manifest.md).
 
-The package also provides synthetic-tested binary AUROC, paired DeLong inference, stratified bootstrap intervals, and positive-negative pair ranking decomposition; these are analysis primitives, not evidence of full cohort reproduction. See [statistical utilities](docs/statistical_utilities.md).
-
-The [clean-checkout public artifact check](docs/clean_checkout_preflight.md) runs without private patient records: `python scripts/check_public_release.py`. It verifies published aggregate consistency and explicitly reports remaining blockers to a complete manuscript reproduction.
-
-A [new CP gene–response association rerun](docs/cp_gene_association_reanalysis.md) computes 50 tests on two defined expression scales from locally held inputs and checks the source-based IPS baselines. The historical manuscript p-value procedure and private-input aggregate results are not published here; the rerun is exploratory.
-
-An [independent inflammation-marker correlation rerun](docs/inflammation_association_reanalysis.md) uses the same source expression and verifies a fixed four-gene × two-marker × five-cohort testing family with Benjamini–Hochberg correction. Its private-input aggregate outputs are not checked in.
-
-The [CP versus S0 correlation audit](docs/cp_s0_correlation_audit.md) independently rechecks all five displayed manuscript correlations, keeping historical Riaz pillars separate from its new source-based sensitivity.
-
-The [public figure export command](docs/public_figure_exports.md) rebuilds the two provenance-labeled main heatmaps and the PUCH sensitivity plot as PNG, PDF and SVG from checked-in aggregate tables. Its CI workflow provides a downloadable vector-format bundle; the private-input Riaz discrepancy and two-universe figures are outside that bundle.
-
-## Data and reproducibility
-
-No patient-level clinical data, third-party gene-expression matrices, or controlled-access sequencing files are included. See [data access](data/README.md) and [methods](docs/methodology.md). Existing manuscript outputs should be independently regenerated and audited before journal submission.
-
-## Reproduce the PUCH aggregate table
-
-After obtaining permitted local copies of the PUCH expression matrix, clinical metadata, and reference IPS gene definitions, run:
+To regenerate the aggregate PUCH table, obtain permitted local copies of the expression matrix, clinical metadata, and IPS feature table, then run:
 
 ```bash
 python scripts/reproduce_puch_ips.py \
@@ -64,29 +46,12 @@ python scripts/reproduce_puch_ips.py \
   --output results/tables/puch_architecture_reproduced.csv
 ```
 
-The script evaluates the supplied and reconstructed-TPM representations and writes aggregate results plus input checksums. It does not write patient-level predictions. See [data access](data/README.md) and [analysis details](docs/PUCH_reproduction.md).
+## Limits and next research steps
 
-The source-expression patient-level baseline audit for Hugo, Gide, and Liu is summarized in [development baseline source audit](docs/development_baseline_source_audit.md). All 200 released Hugo/Gide/Liu/PUCH modified point estimates were [cross-checked against the earlier aggregate analysis](docs/aggregate_perturbation_crosscheck.md). The exploratory single-gene checkpoint perturbation results, separately labeled Riaz reconstruction, figures, and reproduction status are described in [the CP perturbation audit](docs/CP_perturbation_reproduction.md). `scripts/reconstruct_riaz_source.py` independently regenerates source-based Riaz aggregate estimates from permitted local inputs and records anonymous checksums and patient-level mismatch summaries. No patient-level audit or third-party source data are committed.
+The historical Riaz 20,716-gene mapping and scoring universe remain unavailable. The manuscript’s learned-model predictions and complete biomarker/association specifications have not been recovered. A complete audit of every manuscript table and figure also requires the editable manuscript and remaining source materials. Until those are available, describe this work as an **exploratory reproducibility audit**, not a full study reproduction.
 
-The four development-cohort architecture AUROCs can be recomputed from the
-local saved pillar table with [`recompute_architectures_from_saved_pillars.py`](scripts/recompute_architectures_from_saved_pillars.py). This checks score arithmetic and AUROC aggregation; it does not regenerate the pillars from expression.
+See the [reproducibility status](docs/reproducibility_status.md), [manuscript claim reconciliation](docs/manuscript_claim_reconciliation.md), and [display inventory](docs/manuscript_display_inventory.md) for details.
 
-See [the original IPS implementation audit](docs/ips_reference_implementation_audit.md) for the R-to-Python feature comparison and the [manuscript claim reconciliation](docs/manuscript_claim_reconciliation.md) for checked draft numbers and unresolved claims. [Copy-ready manuscript corrections](docs/manuscript_replacement_passages.md) address the specific conflicting passages while preserving historical Riaz provenance. See [manuscript display inventory](docs/manuscript_display_inventory.md) for which draft tables and figures are independently reproducible and which remain reported-only.
+## Citation and license
 
-A [new one-parameter CP coefficient LOCO rerun](docs/independent_cp_lambda_loco.md) uses training-cohort-only selection and separate historical versus new-source Riaz sensitivity. It is a defined exploratory rerun; original ridge/elastic-net predictions and model code have not been recovered.
-
-## Scientific limitations
-
-- Riaz has an alternative reconstruction and perturbation sensitivity analysis, but historical patient-level pillar agreement remains unresolved. The original historical AUROC is 0.390, whereas the newly reconstructed original AUROC is approximately 0.397; these must remain provenance-labeled.
-- PUCH TPM was reconstructed from values interpreted as log2(FPKM+1); original RSEM gene-level outputs were not directly verified.
-- Single-gene perturbations, expression associations, and cross-cohort architectural comparisons are exploratory.
-- Correlations in bulk tumor RNA do not establish cell-specific protein function or causal mechanisms.
-
-## Citation
-
-See [CITATION.cff](CITATION.cff) for a provisional software citation. No manuscript DOI or publication is claimed. The original IPS is attributable to Charoentong et al., *Cell Reports* (2017), 18:248–262.
-
-## Release and permissions
-
-This repository is currently **public**. Do not commit source clinical records, unlicensed third-party code/data, or identifiable patient-level outputs. A license for newly authored code will be chosen after reviewing provenance and third-party permissions.
-
+See [CITATION.cff](CITATION.cff). The root [MIT license](LICENSE) applies to original repository code and documentation only. Third-party sources have separate terms; see [license scope](docs/license_scope.md). No manuscript DOI or publication is claimed.
