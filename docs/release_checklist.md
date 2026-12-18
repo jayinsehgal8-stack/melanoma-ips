@@ -1,4 +1,10 @@
-# Pre-publication and manuscript reproducibility checklist
+# Manuscript-level reproduction and release checklist
+
+This checklist tracks the additional work required to reproduce the full
+manuscript and prepare a publication release. It is not a measure of whether
+the scoped exploratory analysis package described in the README is useful or
+runnable. Unchecked items remain open and must not be represented as completed.
+
 
 - [x] Create the initial code and documentation scaffold.
 - [x] Add synthetic tests for standardization, CP weights, fixed architectures,
