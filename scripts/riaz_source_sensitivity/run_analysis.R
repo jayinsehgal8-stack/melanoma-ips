@@ -155,8 +155,8 @@ for (v in variants) {
         delta_AUROC_vs_Splus = a$delta, delta_AUROC_vs_S0 = b$delta,
         delta_vs_Splus_CI95_low = a$ci_lo, delta_vs_Splus_CI95_high = a$ci_hi,
         delta_vs_S0_CI95_low = b$ci_lo, delta_vs_S0_CI95_high = b$ci_hi,
-        pairs_improved_vs_Splus = a$imp, pairs_worsened_vs_Splus = a$wor, pairs_tied_vs_Splus = a$unc,
-        pairs_improved_vs_S0 = b$imp, pairs_worsened_vs_S0 = b$wor, pairs_tied_vs_S0 = b$unc,
+        pairs_improved_vs_Splus = a$imp, pairs_worsened_vs_Splus = a$wor, pairs_unchanged_vs_Splus = a$unc,
+        pairs_improved_vs_S0 = b$imp, pairs_worsened_vs_S0 = b$wor, pairs_unchanged_vs_S0 = b$unc,
         responder_nonresponder_pairs = a$np, accounting_abs_error_vs_Splus = a$acct_err, accounting_abs_error_vs_S0 = b$acct_err,
         status = "exploratory_new_reconstruction_not_historical_Riaz_baseline")
     }
@@ -165,8 +165,8 @@ for (v in variants) {
   ## Pair counts must sum to total pairs
   pr <- do.call(rbind, pert_rows[sapply(pert_rows, function(r) r$reconstruction_variant == vn)])
   add_check(paste0(vn, ": improved+worsened+tied == 390 pairs (10x39) for every row"),
-            all(pr$pairs_improved_vs_Splus + pr$pairs_worsened_vs_Splus + pr$pairs_tied_vs_Splus == (sum(y == 1) * sum(y == 0))) &&
-            all(pr$pairs_improved_vs_S0 + pr$pairs_worsened_vs_S0 + pr$pairs_tied_vs_S0 == (sum(y == 1) * sum(y == 0))))
+            all(pr$pairs_improved_vs_Splus + pr$pairs_worsened_vs_Splus + pr$pairs_unchanged_vs_Splus == (sum(y == 1) * sum(y == 0))) &&
+            all(pr$pairs_improved_vs_S0 + pr$pairs_worsened_vs_S0 + pr$pairs_unchanged_vs_S0 == (sum(y == 1) * sum(y == 0))))
 
   ## baseline comparison vs saved Riaz reference (reporting only; never used to tune anything)
   saved <- list(MHC = ref$MHC, CP = ref$CP, EC = ref$EC, SC = ref$SC, S_plus = ref$original_IPS_rawAZ)
