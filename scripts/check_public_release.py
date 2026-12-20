@@ -80,6 +80,16 @@ def check(data: Path = DATA, figures: Path = FIGURES):
         raise ValueError('New Riaz source sensitivity lacks pair counts')
     if set(new.validation_status) != {'new_source_reconstruction_historical_baseline_unverified'}:
         raise ValueError('New Riaz sensitivity lacks its historical-baseline warning')
+    for baseline in ('Splus', 'S0'):
+        legacy = 'pairs_tied_vs_' + baseline
+        correct = 'pairs_unchanged_vs_' + baseline
+        if legacy in sensitivity.columns:
+            if correct not in sensitivity.columns or not np.array_equal(
+                new[legacy].to_numpy(), new[correct].to_numpy()
+            ):
+                raise ValueError('Legacy Riaz pair-credit aliases must equal unchanged rankings')
+        elif correct not in sensitivity.columns:
+            raise ValueError('Riaz unchanged-ranking counts are missing')
     if not np.isclose(new.Splus_AUROC.iloc[0], .3974358974358974, atol=1e-12):
         raise ValueError('Source-based Riaz original AUROC has changed')
 
