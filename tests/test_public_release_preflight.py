@@ -29,3 +29,19 @@ def test_preflight_rejects_accidental_historical_riaz_number(tmp_path):
     gated.to_csv(target, index=False)
     with pytest.raises(ValueError, match='Riaz historical NA'):
         check(data=tmp_path)
+
+
+def test_preflight_rejects_misleading_legacy_pair_alias(tmp_path):
+    source = ROOT / 'results' / 'tables'
+    for csv in source.glob('*.csv'):
+        shutil.copy2(csv, tmp_path / csv.name)
+    target = tmp_path / 'gene_perturbations_five_cohorts_with_Riaz_reconstruction.csv'
+    table = pd.read_csv(target)
+    # The public table has legacy aliases. Ensure their values cannot silently
+    # diverge from the accurately named unchanged-ranking fields.
+    assert 'pairs_tied_vs_Splus' in table
+    row = table.cohort.eq('Riaz').idxmax()
+    table.loc[row, 'pairs_tied_vs_Splus'] += 1
+    table.to_csv(target, index=False)
+    with pytest.raises(ValueError, match='pair-credit aliases'):
+        check(data=tmp_path)
