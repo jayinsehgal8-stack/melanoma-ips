@@ -33,10 +33,12 @@ python scripts/reconstruct_riaz_source.py --expression /path/to/GSE91061_hg19_FP
 
 The script writes 80 aggregate rows (40 per gene universe) and an anonymous JSON audit. Its 80 AUROC and delta results were checked against the separately supplied R analysis to floating-point precision; its independently drawn bootstrap intervals can differ. The sensitivity variant first computes TPM on **all** 22,187 rows, then removes the 122 currently unmapped rows only from the standardization universe. The historical baseline fails the patient-level gate under both universes.
 
-To regenerate the Riaz-inclusive table from that independently derived aggregate CSV:
+To rebuild the Riaz-inclusive table from the archived R perturbation and CP-contribution CSVs:
 
 ```bash
 python scripts/build_combined_figure_data.py --historical /path/to/private-output/gene_perturbations_five_cohorts.csv --riaz /path/to/private-output/riaz_new_gene_perturbations.csv --contributions /path/to/private-output/riaz_new_CP_gene_contributions.csv --output /path/to/private-output/combined.csv
 ```
 
 The table-building script consumes Riaz analysis results and 49-by-10 CP contributions from the R sensitivity pipeline; it checks their CP sum and derives `CP_sum_max_abs` from those contributions. Archived R output labels unchanged pair rankings `pairs_tied_vs_Splus` and `pairs_tied_vs_S0`. These names do **not** count actual score ties. The builder accepts those legacy input headers and emits only `pairs_unchanged_vs_*`. The already published combined CSV retains two legacy `pairs_tied_vs_*` columns alongside the accurate `pairs_unchanged_vs_*` columns; treat the legacy names as aliases for **unchanged**, never as score ties. Correcting these names changes no numeric counts or AUROCs. Publishing a regenerated aggregate CSV remains pending separate authorization. The independently generated Python aggregate export lacks the contribution rows required by this builder. Riaz source inputs are not bundled with this public repo. The original published Riaz confidence intervals came from an independently seeded R bootstrap, so re-running the Python script can yield different interval limits even though AUROC point estimates match. Full byte-for-byte clean-checkout reproduction of every public figure is therefore **not established**. Patient-level comparison data needed by `render_riaz_provenance.py` must also be obtained locally. Review each CSV's `validation_status` and the figure captions before reuse.
+
+For a separate arithmetic check of all archived R perturbation point estimates and ranking counts from its local patient scores and CP contributions, run the [R–Python parity verifier](riaz_r_python_parity.md). This does not recover the historical Riaz IPS baseline.
