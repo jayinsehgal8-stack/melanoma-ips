@@ -1,6 +1,6 @@
 # Original IPS feature and score audit
 
-The supplied 2016 `IPS.R` and `IPS_genes.txt` were inspected locally but are not redistributed here because their licensing terms were not supplied. This page describes the checks applied to the Python implementation without claiming that the published R script was executed in this repository.
+The supplied 2016 `IPS.R` and `IPS_genes.txt` were inspected locally and match files in the upstream [ICBI Immunophenogram repository at commit `ac95e6f573a8d3138a161c99e806316065b42faf`](https://github.com/icbi-lab/Immunophenogram/tree/ac95e6f573a8d3138a161c99e806316065b42faf). That repository contains a BSD-3-Clause license. The original files are not redistributed here; any future redistribution must preserve the upstream license notices and disclaimer. This page describes the checks applied to the Python implementation without claiming that the published R script was executed in this repository.
 
 ## Structural comparison
 

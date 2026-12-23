@@ -13,8 +13,15 @@ rows, 22,065 current-annotation mappings, and 122 unmapped identifiers.
 
 A fresh execution of the repository-adapted
 `scripts/riaz_source_sensitivity/run_analysis.R` was not performed because
-`Rscript` is unavailable in this workspace. The archived run is therefore
-not represented as a fresh rerun. Keep these results labeled sensitivity-only;
+`Rscript` is unavailable in this workspace. The bundle remains outside the Git
+checkout at the time of this verification. The archived run is therefore
+not represented as a fresh rerun. To rerun when R 4.3 or later is available:
+
+```sh
+Rscript --vanilla scripts/riaz_source_sensitivity/run_analysis.R "/path/to/riaz_r_codex_bundle"
+```
+
+Keep these results labeled sensitivity-only;
 the historical mapping and scoring universe remain unrecovered.
 
 Existing manuscript claim and display audits distinguish reported-only numbers

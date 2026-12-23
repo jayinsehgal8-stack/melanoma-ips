@@ -1,4 +1,10 @@
-# Pre-publication and manuscript reproducibility checklist
+# Manuscript-level reproduction and release checklist
+
+This checklist tracks the additional work required to reproduce the full
+manuscript and prepare a publication release. It is not a measure of whether
+the scoped exploratory analysis package described in the README is useful or
+runnable. Unchecked items remain open and must not be represented as completed.
+
 
 - [x] Create the initial code and documentation scaffold.
 - [x] Add synthetic tests for standardization, CP weights, fixed architectures,
@@ -15,12 +21,15 @@
 - [x] Choose MIT terms for newly authored repository code.
   Third-party code, datasets, IPS definitions, and results are excluded unless
   separately cleared; the broader redistribution-rights review remains open.
+  The upstream ICBI IPS repository's separate BSD-3-Clause license is now
+  documented; it does not change this project's MIT scope or cohort-data rights.
 - [ ] Verify complete IPS feature hierarchy, gene aliases, weights, and missing
   feature handling against the original reference implementation.
   Structural gene/feature/pillar and score-map checks are now documented, and
   the public Python scorer agrees with 201 saved patient-level pillar sets.
-  Direct execution of the original R script and original source licensing review
-  remain pending.
+  The upstream source repository's BSD-3-Clause license is now identified.
+  Direct execution of the original R script and review of required third-party
+  notices remain pending.
 - [ ] Record complete source manifests, checksums, expression units, patient
   matching, and eligibility criteria for all cohorts.
   Riaz sensitivity inputs and processing are now recorded; the all-cohort

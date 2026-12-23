@@ -2,7 +2,7 @@
 
 Computational research code and reproducibility materials for an **exploratory, retrospective** evaluation of the Charoentong Immunophenoscore (IPS) in melanoma immune-checkpoint inhibitor cohorts.
 
-**Repository status:** reproducibility scaffold with independently reconstructed Hugo/Gide/Liu IPS baselines, PUCH source-based aggregates, and exploratory gene-perturbation tables and figures. **Not a fully reproduced manuscript release.** Do not use the scores for clinical decision-making.
+**Repository status:** an exploratory reproducibility audit with source-verified Hugo/Gide/Liu IPS baselines, aggregate PUCH reconstructions, and provenance-labeled gene-perturbation results. **This is not a full reproduction of the manuscript.** Do not use the scores for clinical decision-making. See the [manuscript-level release checklist](docs/release_checklist.md).
 
 ## Research question
 
@@ -30,7 +30,7 @@ The four development-cohort AUROCs have been recomputed from saved patient-level
 Requires Python 3.10 or newer.
 
 ```bash
-python -m pip install -e ".[dev]"
+python -m pip install -e ".[dev,analysis]"
 python -m pytest
 ```
 
@@ -88,5 +88,5 @@ See [CITATION.cff](CITATION.cff) for a provisional software citation. No manuscr
 
 ## Release and permissions
 
-This repository is currently **public**. Do not commit source clinical records, unlicensed third-party code/data, or identifiable patient-level outputs. A license for newly authored code will be chosen after reviewing provenance and third-party permissions.
+This repository is currently **public**. Do not commit source clinical records, unlicensed third-party code/data, or identifiable patient-level outputs. The root [MIT license](LICENSE) covers newly authored repository code and documentation only. The original IPS files have separate upstream BSD-3-Clause terms; cohort datasets and patient-level records require separate rights review. See [license scope](docs/license_scope.md).
 

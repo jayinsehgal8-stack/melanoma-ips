@@ -39,9 +39,20 @@ representation. It does not write sample identifiers or patient-level scores.
   repository describes `-1` as stable disease for its survival data; confirm
   all outcome labels against the original clinical source before a confirmatory
   claim.
-- The supplied expression values are treated as `log2(FPKM + 1)` following the
-  project's existing analysis notes. The original RSEM provenance and
-  quantification details were not directly verified.
+- The supplied expression values are treated as `log2(FPKM + 1)` for the
+  existing reconstruction. The paper reports alignment to GRCh37 with STAR,
+  gene-level FPKM quantification with RSEM, and log2 transformation. It also
+  reports further normalization by subtracting the mean expression of 20
+  housekeeping genes. The exact relationship between those paper-level steps
+  and the supplied matrix remains unverified.
+- The public `ims_gene_signature` [`load_data.py`](https://github.com/xmuyulab/ims_gene_signature/blob/275be3c340e4cba698d085bc1a875b92dd45602c/src/load_data.py)
+  docstring says the input has undergone quantile normalization and log2
+  transformation. The loader itself conditionally applies `log2(x+1)` when
+  values exceed its threshold and contains no quantile-normalization step. This
+  code/documentation mismatch does not establish whether the stored matrix was
+  quantile-normalized upstream, nor does it resolve the paper's housekeeping
+  normalization. The current TPM reconstruction is a specified sensitivity,
+  not a recovered original preprocessing pipeline.
 - For the reconstructed representation, the script computes
   `FPKM = 2**x - 1`, rescales each sample across the 20,293 available genes to
   TPM, then scores `log2(TPM + 1)`. This reconstruction matches the reported
@@ -76,4 +87,6 @@ historical study. It does not reproduce Hugo, Riaz, Gide, Liu, the LOCO models,
 the full benchmark panel, gene-level perturbations, association families, or
 the manuscript figures. The original R script and gene-definition file were
 not copied into this repository because the supplied files do not include
-redistribution terms.
+redistribution terms. The upstream ICBI source repository contains a separate
+BSD-3-Clause license for those files; see [license scope](license_scope.md).
+This does not license the PUCH cohort data.
